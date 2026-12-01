@@ -65,6 +65,7 @@
       --radius-sm: 6px;
       --radius-md: 8px;
       --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      --terminal-width: 46%;
     }
 
     * {
@@ -120,11 +121,67 @@
     /* Two-Panel Workstation Layout */
     .portfolio-layout {
       display: grid;
-      grid-template-columns: 52fr 48fr;
+      grid-template-columns: minmax(340px, 1fr) 6px clamp(300px, var(--terminal-width), 74%);
       width: 100vw;
       height: 100vh;
       overflow: hidden;
       background: var(--bg);
+    }
+
+    body.is-resizing {
+      cursor: col-resize;
+      user-select: none;
+    }
+
+    /* Draggable Panel Resizer */
+    .split-resizer {
+      position: relative;
+      width: 6px;
+      height: 100vh;
+      cursor: col-resize;
+      background: transparent;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .split-resizer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: var(--panel-border);
+      transition: width var(--transition-fast), background var(--transition-fast);
+    }
+
+    .split-resizer::after {
+      content: "";
+      width: 2px;
+      height: 28px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 1;
+      transition: background var(--transition-fast), height var(--transition-fast);
+    }
+
+    .split-resizer:hover::before,
+    .split-resizer:focus-visible::before,
+    .split-resizer.active::before {
+      width: 2px;
+      background: var(--accent);
+    }
+
+    .split-resizer:hover::after,
+    .split-resizer:focus-visible::after,
+    .split-resizer.active::after {
+      height: 40px;
+      background: var(--accent);
     }
 
     /* Mobile Switcher Bar */
@@ -137,8 +194,54 @@
       height: 100vh;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 44px 40px 64px;
+      padding: 0 40px 64px;
       scroll-behavior: smooth;
+    }
+
+    /* Sticky Section Jump Nav */
+    .dossier-nav {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      margin: 0 -40px 28px;
+      padding: 10px 40px;
+      background: rgba(11, 13, 16, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dossier-nav__inner {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .dossier-nav__inner::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .dossier-nav-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text3);
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dossier-nav-link:hover {
+      color: var(--text);
+    }
+
+    .dossier-nav-link.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     .left-panel__inner {
@@ -147,6 +250,10 @@
       display: flex;
       flex-direction: column;
       gap: 44px;
+    }
+
+    .left-panel section {
+      scroll-margin-top: 56px;
     }
 
     /* Header Profile */
@@ -755,7 +862,6 @@
       display: flex;
       flex-direction: column;
       background: var(--panel-bg);
-      border-left: 1px solid var(--panel-border);
       position: relative;
       overflow: hidden;
     }
@@ -1038,17 +1144,24 @@
         grid-template-columns: 1fr;
         height: calc(100dvh - 49px);
       }
+      .split-resizer,
+      .term-expand-btn {
+        display: none;
+      }
       .left-panel, .right-panel {
         height: calc(100dvh - 49px);
         display: none;
       }
       .left-panel.mobile-active {
         display: block;
-        padding: 24px 16px 48px;
+        padding: 0 16px 48px;
+      }
+      .dossier-nav {
+        margin: 0 -16px 20px;
+        padding: 9px 16px;
       }
       .right-panel.mobile-active {
         display: flex;
-        border-left: none;
       }
       .projects-grid {
         grid-template-columns: 1fr;
@@ -1088,6 +1201,16 @@
 
     <!-- LEFT PANEL: CLEAN EDITORIAL DOSSIER -->
     <div class="left-panel mobile-active" id="leftPanel">
+      <nav class="dossier-nav" aria-label="Section navigation">
+        <div class="dossier-nav__inner">
+          <a href="#experience" class="dossier-nav-link">Experience</a>
+          <a href="#projects" class="dossier-nav-link">Work</a>
+          <a href="#skills" class="dossier-nav-link">Skills</a>
+          <a href="#education" class="dossier-nav-link">Education</a>
+          <a href="#achievements" class="dossier-nav-link">Honors</a>
+          <a href="#contact" class="dossier-nav-link">Contact</a>
+        </div>
+      </nav>
       <div class="left-panel__inner">
 
         <!-- Header Profile -->
@@ -1117,13 +1240,13 @@
           <!-- Action Buttons -->
           <div class="profile-actions">
             <a href="https://www.linkedin.com/in/preetham-aleti/" target="_blank" rel="noopener" class="btn-action">
-              <i class="fab fa-linkedin" style="color: #0a66c2;"></i> LinkedIn
+              <i class="fab fa-linkedin"></i> LinkedIn
             </a>
             <a href="https://github.com/preethamaleti" target="_blank" rel="noopener" class="btn-action">
               <i class="fab fa-github"></i> GitHub
             </a>
             <a href="https://leetcode.com/u/y9QOkam4dO/" target="_blank" rel="noopener" class="btn-action">
-              <i class="fas fa-code" style="color: #ffa116;"></i> LeetCode
+              <i class="fas fa-code"></i> LeetCode
             </a>
             <a href="mailto:preethamaleti2005@gmail.com" class="btn-action">
               <i class="fas fa-envelope"></i> Email
@@ -1253,7 +1376,7 @@
                 <span class="project-kind">High-Performance Networking</span>
                 <div class="project-links">
                   <a href="https://hub.docker.com/r/preethamaleti/lanshare" target="_blank" rel="noopener" class="project-link-icon" title="View on Docker Hub" aria-label="LanShare on Docker Hub">
-                    <i class="fab fa-docker" style="color: #0db7ed;"></i>
+                    <i class="fab fa-docker"></i>
                   </a>
                   <a href="https://github.com/preethamaleti/LanShare" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="LanShare GitHub Repository">
                     <i class="fab fa-github"></i>
@@ -1270,9 +1393,9 @@
                 </li>
               </ul>
 
-              <button type="button" class="docker-snippet" onclick="copyToClipboard('docker pull preethamaleti/lanshare:latest', 'Copied: docker pull preethamaleti/lanshare:latest')" title="Copy docker pull command">
+              <button type="button" class="docker-snippet" onclick="copyToClipboard('docker pull preethamaleti/lanshare:latest', 'Copied: docker pull preethamaleti/lanshare:latest', this)" title="Copy docker pull command">
                 <span style="display: inline-flex; align-items: center; gap: 8px; overflow: hidden;">
-                  <i class="fab fa-docker" style="color: #0db7ed;"></i>
+                  <i class="fab fa-docker"></i>
                   <code>docker pull preethamaleti/lanshare:latest</code>
                 </span>
                 <span class="copy-hint"><i class="fas fa-copy"></i> Copy</span>
@@ -1291,7 +1414,7 @@
                   <i class="fas fa-terminal"></i> <span>cat projects/lanshare.md</span>
                 </button>
                 <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('docker pull preethamaleti/lanshare:latest')">
-                  <i class="fab fa-docker" style="color: #0db7ed;"></i> <span>Simulate pull</span>
+                  <i class="fab fa-docker"></i> <span>Simulate pull</span>
                 </button>
               </div>
             </article>
@@ -1521,7 +1644,7 @@
           <h2 class="section-heading">Contact</h2>
 
           <div class="contact-grid">
-            <button type="button" class="contact-item" onclick="copyToClipboard('preethamaleti2005@gmail.com', 'Email copied to clipboard!')">
+            <button type="button" class="contact-item" onclick="copyToClipboard('preethamaleti2005@gmail.com', 'Email copied to clipboard!', this)">
               <span class="contact-item-left">
                 <span class="contact-icon"><i class="fas fa-envelope"></i></span>
                 <span class="contact-info">
@@ -1532,7 +1655,7 @@
               <span class="contact-trailing"><i class="fas fa-copy"></i></span>
             </button>
 
-            <button type="button" class="contact-item" onclick="copyToClipboard('+91 9390887167', 'Phone number copied!')">
+            <button type="button" class="contact-item" onclick="copyToClipboard('+91 9390887167', 'Phone number copied!', this)">
               <span class="contact-item-left">
                 <span class="contact-icon"><i class="fas fa-phone"></i></span>
                 <span class="contact-info">
@@ -1545,7 +1668,7 @@
 
             <a href="https://www.linkedin.com/in/preetham-aleti/" target="_blank" rel="noopener" class="contact-item">
               <span class="contact-item-left">
-                <span class="contact-icon"><i class="fab fa-linkedin" style="color: #0a66c2;"></i></span>
+                <span class="contact-icon"><i class="fab fa-linkedin"></i></span>
                 <span class="contact-info">
                   <span class="contact-label">LinkedIn</span>
                   <span class="contact-val">linkedin.com/in/preetham-aleti</span>
@@ -1556,7 +1679,7 @@
 
             <a href="https://leetcode.com/u/y9QOkam4dO/" target="_blank" rel="noopener" class="contact-item">
               <span class="contact-item-left">
-                <span class="contact-icon"><i class="fas fa-code" style="color: #ffa116;"></i></span>
+                <span class="contact-icon"><i class="fas fa-code"></i></span>
                 <span class="contact-info">
                   <span class="contact-label">LeetCode</span>
                   <span class="contact-val">leetcode.com/u/y9QOkam4dO</span>
@@ -1576,20 +1699,9 @@
               <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
             </a>
 
-            <a href="https://preethamaleti.github.io/" target="_blank" rel="noopener" class="contact-item">
-              <span class="contact-item-left">
-                <span class="contact-icon"><i class="fas fa-globe"></i></span>
-                <span class="contact-info">
-                  <span class="contact-label">Portfolio</span>
-                  <span class="contact-val">preethamaleti.github.io</span>
-                </span>
-              </span>
-              <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
-            </a>
-
             <a href="https://synapse-thememory.vercel.app/#" target="_blank" rel="noopener" class="contact-item">
               <span class="contact-item-left">
-                <span class="contact-icon"><i class="fab fa-apple" style="color: #a78bfa;"></i></span>
+                <span class="contact-icon"><i class="fab fa-apple"></i></span>
                 <span class="contact-info">
                   <span class="contact-label">Synapse macOS</span>
                   <span class="contact-val">synapse-thememory.vercel.app</span>
@@ -1609,6 +1721,17 @@
       </div>
     </div>
 
+    <!-- DRAGGABLE PANEL SPLITTER -->
+    <div
+      class="split-resizer"
+      id="splitResizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize dossier and terminal panels (Arrow keys or drag, double-click to reset)"
+      tabindex="0"
+      title="Drag to resize terminal (double-click to reset)"
+    ></div>
+
     <!-- RIGHT PANEL: INTERACTIVE LINUX TERMINAL -->
     <div class="right-panel" id="rightPanel">
 
@@ -1620,13 +1743,16 @@
         <div class="window-controls">
           <button type="button" class="control-dot close" onclick="clearTerminalBuffer()" title="Clear Buffer" aria-label="Clear terminal buffer"></button>
           <button type="button" class="control-dot minimize" onclick="toggleCRT()" title="Toggle Scanline FX" aria-label="Toggle scanlines"></button>
-          <button type="button" class="control-dot maximize" onclick="cycleTerminalTheme()" title="Cycle Terminal Color" aria-label="Cycle terminal accent color"></button>
+          <button type="button" class="control-dot maximize" onclick="toggleTerminalExpand()" title="Expand / Restore Terminal" aria-label="Expand or restore terminal width"></button>
         </div>
         <div class="terminal-title">
           <i class="fas fa-terminal"></i>
-          <span>guest@preetham-aleti: ~ (bash)</span>
+          <span>guest@preetham: ~</span>
         </div>
         <div class="terminal-actions">
+          <button type="button" class="term-tool-btn term-expand-btn" id="termExpandBtn" onclick="toggleTerminalExpand()" title="Expand or restore terminal width">
+            <i class="fas fa-expand-alt"></i> <span>Expand</span>
+          </button>
           <button type="button" class="term-tool-btn" onclick="cycleTerminalTheme()" title="Switch theme accent">
             <i class="fas fa-palette"></i> <span>Theme</span>
           </button>
@@ -1658,7 +1784,7 @@
       <!-- Terminal Input Row -->
       <div class="terminal-input-row" onclick="focusTerminalInput()">
         <div class="term-input-prompt">
-          <span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">ngit</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span>
+          <span class="term-prompt-user">guest</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span>
         </div>
         <input
           type="text"
@@ -1687,8 +1813,121 @@
     const terminalInput = document.getElementById('terminalInput');
     const leftPanel = document.getElementById('leftPanel');
     const rightPanel = document.getElementById('rightPanel');
+    const splitResizer = document.getElementById('splitResizer');
+    const termExpandBtn = document.getElementById('termExpandBtn');
     const tabDossierBtn = document.getElementById('tabDossierBtn');
     const tabTerminalBtn = document.getElementById('tabTerminalBtn');
+
+    // Resizable Terminal Panel State
+    const DEFAULT_TERMINAL_WIDTH = 46;
+    const EXPANDED_TERMINAL_WIDTH = 68;
+    let currentTerminalWidth = DEFAULT_TERMINAL_WIDTH;
+    let lastRestoreWidth = DEFAULT_TERMINAL_WIDTH;
+
+    function clampTerminalWidth(pct) {
+      const vw = window.innerWidth || 1280;
+      const minPct = Math.max(28, (300 / vw) * 100);
+      const maxPct = Math.min(74, 100 - (346 / vw) * 100);
+      return Math.min(Math.max(pct, minPct), Math.max(minPct, maxPct));
+    }
+
+    function updateExpandButtonUI(pct) {
+      if (!termExpandBtn) return;
+      const isExpanded = pct >= 60;
+      termExpandBtn.innerHTML = isExpanded
+        ? '<i class="fas fa-compress-alt"></i> <span>Restore</span>'
+        : '<i class="fas fa-expand-alt"></i> <span>Expand</span>';
+      termExpandBtn.title = isExpanded ? 'Restore terminal width' : 'Expand terminal width';
+    }
+
+    function setTerminalWidth(pct, persist = true) {
+      const clamped = Number(clampTerminalWidth(pct).toFixed(2));
+      currentTerminalWidth = clamped;
+      if (clamped < 60) {
+        lastRestoreWidth = clamped;
+      }
+      document.documentElement.style.setProperty('--terminal-width', `${clamped}%`);
+      updateExpandButtonUI(clamped);
+      if (persist) {
+        try {
+          localStorage.setItem('portfolio_terminal_width', String(clamped));
+        } catch (_) {}
+      }
+    }
+
+    function toggleTerminalExpand() {
+      if (currentTerminalWidth >= 60) {
+        setTerminalWidth(lastRestoreWidth < 60 ? lastRestoreWidth : DEFAULT_TERMINAL_WIDTH);
+      } else {
+        setTerminalWidth(EXPANDED_TERMINAL_WIDTH);
+      }
+    }
+
+    if (splitResizer) {
+      let isDragging = false;
+
+      splitResizer.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth <= 968) return;
+        isDragging = true;
+        splitResizer.classList.add('active');
+        document.body.classList.add('is-resizing');
+        splitResizer.setPointerCapture(e.pointerId);
+      });
+
+      splitResizer.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const pct = ((window.innerWidth - e.clientX) / window.innerWidth) * 100;
+        setTerminalWidth(pct, false);
+      });
+
+      const stopResize = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        splitResizer.classList.remove('active');
+        document.body.classList.remove('is-resizing');
+        if (e && splitResizer.hasPointerCapture(e.pointerId)) {
+          splitResizer.releasePointerCapture(e.pointerId);
+        }
+        setTerminalWidth(currentTerminalWidth, true);
+      };
+
+      splitResizer.addEventListener('pointerup', stopResize);
+      splitResizer.addEventListener('pointercancel', stopResize);
+      splitResizer.addEventListener('dblclick', () => setTerminalWidth(DEFAULT_TERMINAL_WIDTH));
+      splitResizer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setTerminalWidth(currentTerminalWidth + 2);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setTerminalWidth(currentTerminalWidth - 2);
+        } else if (e.key === '0' || e.key === 'Home') {
+          e.preventDefault();
+          setTerminalWidth(DEFAULT_TERMINAL_WIDTH);
+        }
+      });
+    }
+
+    // Sticky Section Nav Scroll Tracking
+    const navLinks = Array.from(document.querySelectorAll('.dossier-nav-link'));
+    const navSections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function updateActiveNavLink() {
+      if (!navSections.length) return;
+      const scrollTop = leftPanel.scrollTop;
+      let activeId = navSections[0].id;
+      for (const sec of navSections) {
+        if (sec.offsetTop - 90 <= scrollTop) {
+          activeId = sec.id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
+    }
+    leftPanel.addEventListener('scroll', updateActiveNavLink, { passive: true });
 
     function switchMobileTab(tab) {
       const isTerminal = tab === 'terminal';
@@ -1705,16 +1944,26 @@
     let commandHistory = [];
     let historyIndex = -1;
 
-    // Terminal Themes
-    const terminalThemes = ['#38bdf8', '#34d399', '#fbbf24', '#a78bfa', '#f87171'];
+    // Cohesive Workstation Accent Themes
+    const terminalThemes = [
+      { hex: '#38bdf8', soft: 'rgba(56, 189, 248, 0.1)', border: 'rgba(56, 189, 248, 0.28)', name: 'Ice Cyan' },
+      { hex: '#34d399', soft: 'rgba(52, 211, 153, 0.1)', border: 'rgba(52, 211, 153, 0.28)', name: 'Emerald' },
+      { hex: '#fbbf24', soft: 'rgba(251, 191, 36, 0.1)', border: 'rgba(251, 191, 36, 0.28)', name: 'Amber' },
+      { hex: '#a78bfa', soft: 'rgba(167, 139, 250, 0.1)', border: 'rgba(167, 139, 250, 0.28)', name: 'Violet' },
+      { hex: '#f87171', soft: 'rgba(248, 113, 113, 0.1)', border: 'rgba(248, 113, 113, 0.28)', name: 'Coral' }
+    ];
     let themeIdx = 0;
 
     function cycleTerminalTheme() {
       themeIdx = (themeIdx + 1) % terminalThemes.length;
-      const newColor = terminalThemes[themeIdx];
-      document.documentElement.style.setProperty('--terminal-prompt', newColor);
+      const theme = terminalThemes[themeIdx];
+      const root = document.documentElement.style;
+      root.setProperty('--accent', theme.hex);
+      root.setProperty('--accent-soft', theme.soft);
+      root.setProperty('--accent-border', theme.border);
+      root.setProperty('--terminal-prompt', theme.hex);
       appendLines([
-        { text: `[SYSTEM] Switched terminal prompt accent to ${newColor}`, type: 'success' },
+        { text: `[SYSTEM] Switched workstation accent to ${theme.name} (${theme.hex})`, type: 'success' },
         { text: '', type: 'empty' }
       ]);
     }
@@ -1908,8 +2157,8 @@
             { text: '│    • Combined BLIP captioning with lightweight LLM for real-time storytelling', type: 'output' },
             { text: '', type: 'empty' },
             { text: '│ 4. NuclearGPT: Domain-Specific Scientific LLM [NLP / FINE-TUNING]', type: 'success' },
-            { text: '│    Stack: Transformer Models, Scientific NLP, PyTorch', type: 'output' },
-            { text: '│    • Fine-tuned transformer on domain-specific structured nuclear datasets', type: 'output' },
+            { text: '│    Stack: Qwen2.5-3B, CPT, GRPO, FAISS RAG, PyTorch, FastAPI', type: 'output' },
+            { text: '│    • Fine-tuned Qwen2.5-3B with CPT & GRPO on nuclear-domain datasets', type: 'output' },
             { text: '│    • Repo: https://github.com/preethamaleti/NucleiGPT', type: 'info' },
             { text: '', type: 'empty' },
             { text: '│ 5. Synapse: Intelligent Clipboard for macOS [NATIVE MACOS / SWIFT]', type: 'success' },
@@ -1924,7 +2173,8 @@
             { text: '│    • Repo: https://github.com/preethamaleti/LanShare', type: 'info' },
             { text: '', type: 'empty' },
             { text: '│ 7. FINCTRL AI: Intelligent Finance Controller', type: 'output' },
-            { text: '│    Stack: React.js, Node.js, Express.js, SQLite', type: 'output' },
+            { text: '│    Stack: FastAPI, React.js, Node.js, SQLite', type: 'output' },
+            { text: '│    • Multi-gateway ledger reconciliation, cash forecasting & anomaly alerts', type: 'output' },
             { text: '│    • Repo: https://github.com/preethamaleti/finance-controller', type: 'info' },
             { text: '', type: 'empty' },
             { text: '╰───────────────────────────────────────────────────────────────', type: 'header' },
@@ -2104,9 +2354,9 @@
           if (file.includes('nucleargpt')) {
             return [
               { text: '# NuclearGPT: Domain-Specific Scientific LLM', type: 'header' },
-              { text: 'Tech: Transformer Models, Scientific NLP, PyTorch', type: 'info' },
-              { text: '• Fine-tuned transformer on structured nuclear-domain datasets.', type: 'output' },
-              { text: '• Elevates domain-specific text generation precision.', type: 'output' },
+              { text: 'Tech: Qwen2.5-3B, CPT, GRPO, FAISS RAG, PyTorch, FastAPI', type: 'info' },
+              { text: '• Fine-tuned Qwen2.5-3B with CPT & GRPO reinforcement learning on nuclear datasets.', type: 'output' },
+              { text: '• Paired with a FAISS RAG pipeline and FastAPI/React interface.', type: 'output' },
               { text: '• GitHub Repo: https://github.com/preethamaleti/NucleiGPT', type: 'info' },
               { text: '', type: 'empty' }
             ];
@@ -2126,8 +2376,8 @@
           if (file.includes('finctrl') || file.includes('finance')) {
             return [
               { text: '# FINCTRL AI: Intelligent Finance Controller', type: 'header' },
-              { text: 'Tech: React.js, Node.js, Express.js, SQLite', type: 'info' },
-              { text: '• Personal finance analytics with automated anomaly alerts.', type: 'output' },
+              { text: 'Tech: FastAPI, React.js, Node.js, Express.js, SQLite', type: 'info' },
+              { text: '• Multi-gateway ledger reconciliation, cash forecasting & anomaly alerts.', type: 'output' },
               { text: '• GitHub Repo: https://github.com/preethamaleti/finance-controller', type: 'info' },
               { text: '', type: 'empty' }
             ];
@@ -2357,7 +2607,7 @@
       // Echo command line
       const echoDiv = document.createElement('div');
       echoDiv.className = 'term-line prompt-line';
-      echoDiv.innerHTML = `<span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">ngit</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span> <span class="term-cmd-text">${escapeHtml(trimmed)}</span>`;
+      echoDiv.innerHTML = `<span class="term-prompt-user">guest</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span> <span class="term-cmd-text">${escapeHtml(trimmed)}</span>`;
       terminalBody.appendChild(echoDiv);
 
       // Save to history
@@ -2432,14 +2682,28 @@
       }
     });
 
-    // Toast notification
-    function copyToClipboard(text, message) {
+    // Toast notification & inline confirmation
+    function copyToClipboard(text, message, triggerEl) {
       navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById('toast');
         const toastMsg = document.getElementById('toastMsg');
         toastMsg.textContent = message || 'Copied to clipboard!';
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2400);
+
+        if (triggerEl) {
+          const hint = triggerEl.querySelector('.copy-hint, .contact-trailing');
+          if (hint) {
+            if (!hint.dataset.originalHtml) {
+              hint.dataset.originalHtml = hint.innerHTML;
+            }
+            hint.innerHTML = '<i class="fas fa-check" style="color: var(--terminal-green);"></i> <span style="color: var(--terminal-green); font-family: var(--font-mono); font-size: 11px;">Copied</span>';
+            clearTimeout(hint._copyTimer);
+            hint._copyTimer = setTimeout(() => {
+              hint.innerHTML = hint.dataset.originalHtml;
+            }, 1500);
+          }
+        }
       }).catch(err => {
         console.error('Failed to copy', err);
       });
@@ -2468,6 +2732,13 @@
 
     // Auto-initialize on load
     window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedWidth = parseFloat(localStorage.getItem('portfolio_terminal_width'));
+        if (!Number.isNaN(savedWidth)) {
+          setTerminalWidth(savedWidth, false);
+        }
+      } catch (_) {}
+      updateActiveNavLink();
       initWelcomeBanner();
     });
   </script>
