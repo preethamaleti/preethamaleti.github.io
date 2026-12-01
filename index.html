@@ -20,7 +20,6 @@
   <meta name="twitter:description" content="Software Engineering Intern at Armour AI &amp; Final-year B.Tech (AI &amp; ML) at Neil Gogte Institute of Technology. Building Agentic AI, RAG Pipelines, and Production Systems.">
 
   <title>Aleti Sai Preetham Reddy | AI &amp; Software Engineer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,10 +31,21 @@
       --surface: #11141a;
       --surface2: #161a22;
       --surface3: #1c212b;
+      --nav-bg: rgba(11, 13, 16, 0.86);
       --panel-bg: #080a0d;
+      --term-header-bg: #0d1015;
+      --term-bar-bg: #0b0d11;
+      --term-text: #d4d8df;
+      --term-strong: #ffffff;
       --panel-border: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(255, 255, 255, 0.18);
+      --pill-bg: rgba(255, 255, 255, 0.03);
+      --handle-bg: rgba(255, 255, 255, 0.16);
+      --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+      --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+      --overlay-bg: rgba(5, 7, 10, 0.72);
+      --scanline-opacity: 0.14;
 
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.1);
@@ -68,6 +78,43 @@
       --terminal-width: 46%;
     }
 
+    :root[data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface2: #eef1f5;
+      --surface3: #e2e8f0;
+      --nav-bg: rgba(246, 247, 249, 0.88);
+      --panel-bg: #f1f4f8;
+      --term-header-bg: #e7ecf3;
+      --term-bar-bg: #edf1f7;
+      --term-text: #1e293b;
+      --term-strong: #0f172a;
+      --panel-border: rgba(15, 23, 42, 0.1);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(15, 23, 42, 0.22);
+      --pill-bg: rgba(15, 23, 42, 0.04);
+      --handle-bg: rgba(15, 23, 42, 0.18);
+      --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+      --scrollbar-thumb-hover: rgba(15, 23, 42, 0.32);
+      --overlay-bg: rgba(15, 23, 42, 0.35);
+      --scanline-opacity: 0.035;
+
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-border: rgba(2, 132, 199, 0.28);
+
+      --terminal-green: #059669;
+      --terminal-cyan: #0284c7;
+      --terminal-yellow: #b45309;
+      --terminal-red: #dc2626;
+      --terminal-purple: #7c3aed;
+      --terminal-prompt: #0284c7;
+
+      --text: #0f172a;
+      --text2: #475569;
+      --text3: #64748b;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -88,8 +135,8 @@
     }
 
     ::selection {
-      background: rgba(56, 189, 248, 0.22);
-      color: #ffffff;
+      background: var(--accent-soft);
+      color: var(--text);
     }
 
     :focus-visible {
@@ -111,11 +158,11 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--scrollbar-thumb);
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: var(--scrollbar-thumb-hover);
     }
 
     /* Two-Panel Workstation Layout */
@@ -164,7 +211,7 @@
       width: 2px;
       height: 28px;
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.16);
+      background: var(--handle-bg);
       position: relative;
       z-index: 1;
       transition: background var(--transition-fast), height var(--transition-fast);
@@ -205,7 +252,7 @@
       z-index: 25;
       margin: 0 -40px 28px;
       padding: 10px 40px;
-      background: rgba(11, 13, 16, 0.86);
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -244,8 +291,14 @@
       border-bottom-color: var(--accent);
     }
 
-    .cmd-k-trigger {
+    .nav-utility-group {
       margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -260,13 +313,13 @@
       transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
     }
 
-    .cmd-k-trigger:hover {
+    .nav-pill-btn:hover {
       color: var(--text);
       border-color: var(--border-hover);
       background: var(--surface2);
     }
 
-    .cmd-k-trigger kbd {
+    .nav-pill-btn kbd {
       font-family: inherit;
       font-size: 10px;
       color: var(--text2);
@@ -425,8 +478,8 @@
     }
 
     .btn-action--terminal:hover {
-      background: rgba(56, 189, 248, 0.16);
-      color: #ffffff;
+      background: var(--accent-soft);
+      color: var(--text);
       border-color: var(--accent);
     }
 
@@ -639,7 +692,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text3);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--pill-bg);
       border: 1px solid var(--border);
       padding: 2px 7px;
       border-radius: 4px;
@@ -651,8 +704,8 @@
       justify-content: space-between;
       gap: 10px;
       width: 100%;
-      background: rgba(56, 189, 248, 0.05);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 7px 11px;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
@@ -664,9 +717,9 @@
     }
 
     .docker-snippet:hover {
-      background: rgba(56, 189, 248, 0.11);
-      border-color: rgba(56, 189, 248, 0.42);
-      color: #ffffff;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
     }
 
     .docker-snippet code {
@@ -828,7 +881,7 @@
       width: 32px;
       height: 32px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--pill-bg);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -902,7 +955,7 @@
       background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
       background-size: 100% 3px;
       z-index: 10;
-      opacity: 0.14;
+      opacity: var(--scanline-opacity);
     }
 
     /* Terminal Top Bar */
@@ -911,7 +964,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      background: #0d1015;
+      background: var(--term-header-bg);
       border-bottom: 1px solid var(--panel-border);
       z-index: 20;
     }
@@ -975,7 +1028,7 @@
     .term-tool-btn:hover {
       color: var(--text);
       border-color: var(--border-hover);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--pill-bg);
     }
 
     /* Quick Action Pills */
@@ -984,7 +1037,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 16px;
-      background: #0b0d11;
+      background: var(--term-bar-bg);
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
       z-index: 20;
@@ -999,7 +1052,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       padding: 3px 9px;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--pill-bg);
       border: 1px solid var(--border);
       border-radius: 4px;
       color: var(--text2);
@@ -1017,11 +1070,11 @@
     .terminal-body {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 16px 52px;
+      padding: 16px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       line-height: 1.55;
-      color: #d4d8df;
+      color: var(--term-text);
       z-index: 20;
       scroll-behavior: smooth;
       container-type: inline-size;
@@ -1077,144 +1130,11 @@
       box-shadow: 0 0 0 1px var(--accent-border), 0 0 22px var(--accent-soft);
     }
 
-    /* Terminal Micro-Bot Companion (Byte) */
-    .terminal-bot {
-      position: absolute;
-      right: 16px;
-      bottom: 58px;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      pointer-events: auto;
-    }
-
-    .terminal-bot.is-hidden {
-      display: none;
-    }
-
-    .terminal-bot-bubble {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text);
-      background: var(--surface2);
-      border: 1px solid var(--border-hover);
-      border-radius: 6px;
-      padding: 3px 8px;
-      white-space: nowrap;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-    }
-
-    .terminal-bot-bubble.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .terminal-bot-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(17, 20, 26, 0.9);
-      border: 1px solid var(--border-hover);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      backdrop-filter: blur(6px);
-      transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .terminal-bot-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .bot-svg {
-      width: 26px;
-      height: 26px;
-      overflow: visible;
-    }
-
-    .bot-eye {
-      fill: var(--accent);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      transform-origin: center;
-    }
-
-    .terminal-bot[data-mood="idle"] .bot-eye {
-      animation: bot-blink 4.5s infinite;
-    }
-
-    .terminal-bot[data-mood="happy"] .terminal-bot-btn {
-      border-color: var(--terminal-green);
-      animation: bot-hop 0.45s ease;
-    }
-
-    .terminal-bot[data-mood="happy"] .bot-eye {
-      fill: var(--terminal-green);
-    }
-
-    .terminal-bot[data-mood="thinking"] .bot-antenna-tip {
-      fill: var(--terminal-yellow);
-      animation: bot-pulse 0.6s infinite alternate;
-    }
-
-    .terminal-bot[data-mood="sleep"] .bot-eye {
-      opacity: 0.45;
-      transform: scaleY(0.25);
-    }
-
-    @keyframes bot-blink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.12); }
-    }
-
-    @keyframes bot-hop {
-      0%, 100% { transform: translateY(0); }
-      45% { transform: translateY(-5px); }
-    }
-
-    @keyframes bot-pulse {
-      from { opacity: 0.4; }
-      to { opacity: 1; }
-    }
-
-    /* Prompt-Line Patrol Rover (while thinking) */
-    .prompt-rover {
-      position: absolute;
-      top: -12px;
-      left: 16px;
-      width: 20px;
-      height: 12px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      z-index: 30;
-    }
-
-    .prompt-rover.thinking {
-      opacity: 1;
-      animation: rover-patrol 1.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes rover-patrol {
-      0% { left: 16px; transform: scaleX(1); }
-      49% { transform: scaleX(1); }
-      50% { transform: scaleX(-1); }
-      100% { left: calc(100% - 40px); transform: scaleX(-1); }
-    }
-
     /* Command Palette Modal (Cmd+K / Ctrl+K) */
     .cmd-palette-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 10, 0.72);
+      background: var(--overlay-bg);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       z-index: 1100;
@@ -1358,16 +1278,16 @@
     }
 
     .term-cmd-text {
-      color: #ffffff;
+      color: var(--term-strong);
       font-weight: 600;
     }
 
-    .term-line.output { color: #d4d8df; }
+    .term-line.output { color: var(--term-text); }
     .term-line.success { color: var(--terminal-green); }
     .term-line.info { color: var(--terminal-cyan); }
     .term-line.warning { color: var(--terminal-yellow); }
     .term-line.error { color: var(--terminal-red); }
-    .term-line.header { color: #ffffff; font-weight: 600; }
+    .term-line.header { color: var(--term-strong); font-weight: 600; }
     .term-line.muted { color: var(--text3); }
 
     .term-line a {
@@ -1375,7 +1295,7 @@
       text-decoration: underline;
     }
     .term-line a:hover {
-      color: #ffffff;
+      color: var(--term-strong);
     }
 
     /* Terminal Interactive Input Row */
@@ -1385,7 +1305,7 @@
       align-items: center;
       gap: 6px;
       padding: 12px 16px;
-      background: #0b0d11;
+      background: var(--term-bar-bg);
       border-top: 1px solid var(--panel-border);
       z-index: 20;
     }
@@ -1407,7 +1327,7 @@
       outline: none;
       font-family: var(--font-mono);
       font-size: 13px;
-      color: #ffffff;
+      color: var(--term-strong);
       caret-color: var(--terminal-prompt);
     }
 
@@ -1419,12 +1339,12 @@
       transform: translateX(-50%) translateY(100px);
       background: var(--surface2);
       border: 1px solid var(--terminal-green);
-      color: #ffffff;
+      color: var(--text);
       padding: 9px 16px;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 1000;
       display: flex;
@@ -1447,7 +1367,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 6px;
         padding: 8px 12px;
-        background: #0d1015;
+        background: var(--term-header-bg);
         border-bottom: 1px solid var(--border);
         position: sticky;
         top: 0;
@@ -1515,123 +1435,6 @@
         scroll-behavior: auto !important;
       }
     }
-
-    /* Print / Resume PDF Export */
-    @media print {
-      @page {
-        margin: 14mm;
-      }
-      html, body {
-        width: auto;
-        height: auto;
-        overflow: visible !important;
-        background: #ffffff !important;
-        color: #111827 !important;
-        font-size: 11pt;
-        line-height: 1.45;
-      }
-      .mobile-tab-bar,
-      .dossier-nav,
-      .split-resizer,
-      .right-panel,
-      .toast-popup,
-      .cmd-palette-overlay,
-      .profile-actions,
-      .projects-filter-bar,
-      .project-actions-row,
-      .project-links,
-      .docker-snippet,
-      .contact-trailing,
-      .status-badge {
-        display: none !important;
-      }
-      .portfolio-layout {
-        display: block !important;
-        width: 100% !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #ffffff !important;
-      }
-      .left-panel {
-        display: block !important;
-        height: auto !important;
-        overflow: visible !important;
-        padding: 0 !important;
-      }
-      .left-panel__inner {
-        max-width: 100% !important;
-        gap: 20px !important;
-      }
-      .profile-header {
-        padding-bottom: 14px !important;
-        border-bottom: 1px solid #d1d5db !important;
-      }
-      .profile-header h1,
-      .section-heading,
-      .entry-title,
-      .project-title,
-      .skill-row__label,
-      .contact-val {
-        color: #111827 !important;
-      }
-      .profile-role,
-      .profile-bio,
-      .clean-bullet,
-      .project-bullet,
-      .skill-row__values,
-      .entry-row__sub {
-        color: #374151 !important;
-      }
-      .profile-meta-line,
-      .entry-period,
-      .entry-subtitle,
-      .entry-row__meta,
-      .inline-stack,
-      .project-kind,
-      .stack-tag,
-      .contact-label,
-      .dossier-footer,
-      .highlight-val {
-        color: #4b5563 !important;
-      }
-      .experience-entry {
-        border-left-color: #111827 !important;
-      }
-      .projects-grid {
-        grid-template-columns: 1fr !important;
-        gap: 10px !important;
-      }
-      .project-card {
-        display: flex !important;
-        background: #ffffff !important;
-        border: 1px solid #d1d5db !important;
-        padding: 12px !important;
-        break-inside: avoid;
-      }
-      .skill-row,
-      .entry-row,
-      .experience-entry {
-        border-color: #e5e7eb !important;
-        break-inside: avoid;
-      }
-      .contact-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 8px !important;
-      }
-      .contact-item {
-        background: #ffffff !important;
-        border: 1px solid #d1d5db !important;
-        padding: 8px 10px !important;
-      }
-      .contact-icon {
-        display: none !important;
-      }
-      .avatar-img {
-        width: 56px !important;
-        height: 56px !important;
-        border-color: #d1d5db !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -1658,9 +1461,14 @@
           <a href="#education" class="dossier-nav-link">Education</a>
           <a href="#achievements" class="dossier-nav-link">Honors</a>
           <a href="#contact" class="dossier-nav-link">Contact</a>
-          <button type="button" class="cmd-k-trigger" onclick="openCommandPalette()" title="Open Command Palette (⌘K / Ctrl+K)">
-            <i class="fas fa-magnifying-glass"></i> <kbd>⌘K</kbd>
-          </button>
+          <div class="nav-utility-group">
+            <button type="button" class="nav-pill-btn" id="modeToggleBtn" onclick="toggleColorMode()" title="Switch to Light / Dark Mode" aria-label="Toggle dark or light mode">
+              <i class="fas fa-sun"></i> <span>Light</span>
+            </button>
+            <button type="button" class="nav-pill-btn" onclick="openCommandPalette()" title="Open Command Palette (⌘K / Ctrl+K)">
+              <i class="fas fa-magnifying-glass"></i> <kbd>⌘K</kbd>
+            </button>
+          </div>
         </div>
       </nav>
       <div class="left-panel__inner">
@@ -1703,9 +1511,6 @@
             <a href="mailto:preethamaleti2005@gmail.com" class="btn-action">
               <i class="fas fa-envelope"></i> Email
             </a>
-            <button type="button" class="btn-action" onclick="window.print()" title="Print or Save as Resume PDF">
-              <i class="fas fa-file-pdf"></i> Resume PDF
-            </button>
             <button type="button" class="btn-action btn-action--terminal" onclick="runInteractiveCommand('cat resume.txt')">
               <i class="fas fa-terminal"></i> View in Terminal
             </button>
@@ -1746,7 +1551,7 @@
           <h2 class="section-heading">Selected Work</h2>
 
           <div class="projects-filter-bar" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-tab active" data-filter="all" onclick="filterProjects('all', this)">All (7)</button>
+            <button type="button" class="filter-tab active" data-filter="all" onclick="filterProjects('all', this)">All (8)</button>
             <button type="button" class="filter-tab" data-filter="ai" onclick="filterProjects('ai', this)">AI &amp; RAG</button>
             <button type="button" class="filter-tab" data-filter="systems" onclick="filterProjects('systems', this)">Systems &amp; macOS</button>
             <button type="button" class="filter-tab" data-filter="fullstack" onclick="filterProjects('fullstack', this)">Full-Stack</button>
@@ -1939,8 +1744,8 @@
               </div>
             </article>
 
-            <!-- 6. NuclearGPT (2-col) -->
-            <article class="project-card" data-categories="ai" data-project="nucleargpt">
+            <!-- 6. NuclearGPT (Flagship) -->
+            <article class="project-card flagship" data-categories="ai" data-project="nucleargpt">
               <div class="project-card__top">
                 <span class="project-kind accent">Scientific NLP</span>
                 <div class="project-links">
@@ -1952,11 +1757,12 @@
               <h3 class="project-title">NuclearGPT: Domain Scientific LLM</h3>
               <ul class="project-bullets">
                 <li class="project-bullet">
-                  Fine-tuned Qwen2.5-3B with CPT and GRPO reinforcement learning on nuclear-domain datasets, paired with a FAISS RAG pipeline.
+                  Fine-tuned Qwen2.5-3B with CPT and GRPO reinforcement learning on nuclear-domain datasets, paired with a FAISS RAG pipeline and FastAPI/React UI.
                 </li>
               </ul>
               <div class="project-stack">
-                <span class="stack-tag">Transformers</span>
+                <span class="stack-tag">Qwen2.5-3B</span>
+                <span class="stack-tag">CPT / GRPO</span>
                 <span class="stack-tag">PyTorch</span>
                 <span class="stack-tag">FAISS</span>
                 <span class="stack-tag">FastAPI</span>
@@ -1968,7 +1774,36 @@
               </div>
             </article>
 
-            <!-- 7. FINCTRL AI (2-col) -->
+            <!-- 7. Welding Defect Detection (2-col) -->
+            <article class="project-card" data-categories="ai" data-project="welding-defect">
+              <div class="project-card__top">
+                <span class="project-kind accent">Computer Vision</span>
+                <div class="project-links">
+                  <a href="https://github.com/preethamaleti/Welding-Defect-Detection" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="Welding Defect Detection GitHub Repository">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">Welding Defect Detection: Multi-Scale CNN</h3>
+              <ul class="project-bullets">
+                <li class="project-bullet">
+                  Engineered a custom MultiScaleCNN in PyTorch with parallel 3×3, 5×5, and 7×7 receptive fields to classify weld seam defects via a Flask REST API.
+                </li>
+              </ul>
+              <div class="project-stack">
+                <span class="stack-tag">PyTorch</span>
+                <span class="stack-tag">Multi-Scale CNN</span>
+                <span class="stack-tag">Flask</span>
+                <span class="stack-tag">Python</span>
+              </div>
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/welding-defect.md')">
+                  <i class="fas fa-terminal"></i> <span>cat projects/welding-defect.md</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 8. FINCTRL AI (2-col) -->
             <article class="project-card" data-categories="fullstack" data-project="finctrl">
               <div class="project-card__top">
                 <span class="project-kind">Financial Analytics</span>
@@ -2218,6 +2053,9 @@
           <button type="button" class="term-tool-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle subtle terminal sound FX">
             <i class="fas fa-volume-xmark"></i> <span>Sound</span>
           </button>
+          <button type="button" class="term-tool-btn" id="termModeBtn" onclick="toggleColorMode()" title="Switch Dark / Light mode">
+            <i class="fas fa-sun"></i> <span>Light</span>
+          </button>
           <button type="button" class="term-tool-btn" onclick="cycleTerminalTheme()" title="Switch theme accent">
             <i class="fas fa-palette"></i> <span>Theme</span>
           </button>
@@ -2230,7 +2068,6 @@
       <!-- Quick Command Bar -->
       <div class="terminal-quick-bar">
         <button type="button" class="cmd-pill" onclick="runInteractiveCommand('help')">help</button>
-        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('ask what did you build at Armour AI?')">ask bot</button>
         <button type="button" class="cmd-pill" onclick="runInteractiveCommand('neofetch')">neofetch</button>
         <button type="button" class="cmd-pill" onclick="runInteractiveCommand('projects')">projects</button>
         <button type="button" class="cmd-pill" onclick="runInteractiveCommand('skills')">skills</button>
@@ -2247,35 +2084,10 @@
         <!-- Initial Welcome Banner -->
       </div>
 
-      <!-- Corner Micro-Bot Companion (Byte) -->
-      <div class="terminal-bot" id="terminalBot" data-mood="idle">
-        <div class="terminal-bot-bubble" id="terminalBotBubble">beep!</div>
-        <button type="button" class="terminal-bot-btn" onclick="patBot()" title="Byte — Portfolio Bot (click to pat, or type 'ask <question>' / 'pet')" aria-label="Byte portfolio assistant robot">
-          <svg class="bot-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="12" y1="2.5" x2="12" y2="6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <circle class="bot-antenna-tip" cx="12" cy="2.5" r="1.5" fill="var(--accent)"/>
-            <rect x="4" y="6" width="16" height="12" rx="3.5" fill="#0b0d10" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="6.5" y="9" width="11" height="6" rx="1.8" fill="#161a22"/>
-            <rect class="bot-eye" x="8.5" y="10.8" width="2.2" height="2.6" rx="0.8"/>
-            <rect class="bot-eye" x="13.3" y="10.8" width="2.2" height="2.6" rx="0.8"/>
-            <line x1="8" y1="20.5" x2="16" y2="20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
-          </svg>
-        </button>
-      </div>
-
       <!-- Terminal Input Row -->
       <div class="terminal-input-row" onclick="focusTerminalInput()">
-        <!-- Prompt-Line Patrol Rover (patrols while thinking) -->
-        <svg class="prompt-rover" id="promptRover" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <line x1="4" y1="1.5" x2="4" y2="4" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="4" cy="1.5" r="1.2" fill="var(--terminal-yellow)"/>
-          <rect x="2" y="4" width="14" height="5.5" rx="2" fill="#161a22" stroke="var(--accent)" stroke-width="1.2"/>
-          <circle cx="12.5" cy="6.6" r="1.1" fill="var(--accent)"/>
-          <circle cx="5.5" cy="10.3" r="1.4" fill="var(--text2)"/>
-          <circle cx="13" cy="10.3" r="1.4" fill="var(--text2)"/>
-        </svg>
         <div class="term-input-prompt">
-          <span class="term-prompt-user">guest</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span>
+          <span class="term-prompt-user">guest</span><span style="color: var(--text3);">@</span><span class="term-prompt-user">preetham</span><span style="color: var(--text3);">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span>
         </div>
         <input
           type="text"
@@ -2284,7 +2096,7 @@
           autocomplete="off"
           spellcheck="false"
           aria-label="Terminal command input"
-          placeholder="type 'help', 'ask <question>', or 'projects'..."
+          placeholder="type 'help', 'neofetch', or 'projects'..."
           autofocus
         />
       </div>
@@ -2447,24 +2259,83 @@
     let commandHistory = [];
     let historyIndex = -1;
 
-    // Cohesive Workstation Accent Themes
-    const terminalThemes = [
-      { hex: '#38bdf8', soft: 'rgba(56, 189, 248, 0.1)', border: 'rgba(56, 189, 248, 0.28)', name: 'Ice Cyan' },
-      { hex: '#34d399', soft: 'rgba(52, 211, 153, 0.1)', border: 'rgba(52, 211, 153, 0.28)', name: 'Emerald' },
-      { hex: '#fbbf24', soft: 'rgba(251, 191, 36, 0.1)', border: 'rgba(251, 191, 36, 0.28)', name: 'Amber' },
-      { hex: '#a78bfa', soft: 'rgba(167, 139, 250, 0.1)', border: 'rgba(167, 139, 250, 0.28)', name: 'Violet' },
-      { hex: '#f87171', soft: 'rgba(248, 113, 113, 0.1)', border: 'rgba(248, 113, 113, 0.28)', name: 'Coral' }
-    ];
+    // Dark / Light Mode + Cohesive Workstation Accent Themes
+    const modeToggleBtn = document.getElementById('modeToggleBtn');
+    const termModeBtn = document.getElementById('termModeBtn');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    let colorMode = 'dark';
     let themeIdx = 0;
 
-    function cycleTerminalTheme() {
-      themeIdx = (themeIdx + 1) % terminalThemes.length;
-      const theme = terminalThemes[themeIdx];
+    const accentPalettes = {
+      dark: [
+        { hex: '#38bdf8', soft: 'rgba(56, 189, 248, 0.1)', border: 'rgba(56, 189, 248, 0.28)', name: 'Ice Cyan' },
+        { hex: '#34d399', soft: 'rgba(52, 211, 153, 0.1)', border: 'rgba(52, 211, 153, 0.28)', name: 'Emerald' },
+        { hex: '#fbbf24', soft: 'rgba(251, 191, 36, 0.1)', border: 'rgba(251, 191, 36, 0.28)', name: 'Amber' },
+        { hex: '#a78bfa', soft: 'rgba(167, 139, 250, 0.1)', border: 'rgba(167, 139, 250, 0.28)', name: 'Violet' },
+        { hex: '#f87171', soft: 'rgba(248, 113, 113, 0.1)', border: 'rgba(248, 113, 113, 0.28)', name: 'Coral' }
+      ],
+      light: [
+        { hex: '#0284c7', soft: 'rgba(2, 132, 199, 0.1)', border: 'rgba(2, 132, 199, 0.28)', name: 'Ocean Blue' },
+        { hex: '#059669', soft: 'rgba(5, 150, 105, 0.1)', border: 'rgba(5, 150, 105, 0.28)', name: 'Emerald' },
+        { hex: '#b45309', soft: 'rgba(180, 83, 9, 0.1)', border: 'rgba(180, 83, 9, 0.28)', name: 'Amber' },
+        { hex: '#7c3aed', soft: 'rgba(124, 58, 237, 0.1)', border: 'rgba(124, 58, 237, 0.28)', name: 'Violet' },
+        { hex: '#dc2626', soft: 'rgba(220, 38, 38, 0.1)', border: 'rgba(220, 38, 38, 0.28)', name: 'Crimson' }
+      ]
+    };
+
+    function applyAccentTokens(idx) {
+      const list = accentPalettes[colorMode] || accentPalettes.dark;
+      const theme = list[idx % list.length];
       const root = document.documentElement.style;
       root.setProperty('--accent', theme.hex);
       root.setProperty('--accent-soft', theme.soft);
       root.setProperty('--accent-border', theme.border);
       root.setProperty('--terminal-prompt', theme.hex);
+      return theme;
+    }
+
+    function updateModeButtonsUI() {
+      const isLight = colorMode === 'light';
+      const html = isLight
+        ? '<i class="fas fa-moon"></i> <span>Dark</span>'
+        : '<i class="fas fa-sun"></i> <span>Light</span>';
+      const title = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      if (modeToggleBtn) {
+        modeToggleBtn.innerHTML = html;
+        modeToggleBtn.title = title;
+      }
+      if (termModeBtn) {
+        termModeBtn.innerHTML = html;
+        termModeBtn.title = title;
+      }
+    }
+
+    function applyColorMode(mode, persist = true) {
+      colorMode = mode === 'light' ? 'light' : 'dark';
+      if (colorMode === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', colorMode === 'light' ? '#f6f7f9' : '#0b0d10');
+      }
+      applyAccentTokens(themeIdx);
+      updateModeButtonsUI();
+      if (persist) {
+        try {
+          localStorage.setItem('portfolio_color_mode', colorMode);
+        } catch (_) {}
+      }
+    }
+
+    function toggleColorMode() {
+      applyColorMode(colorMode === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function cycleTerminalTheme() {
+      themeIdx = (themeIdx + 1) % accentPalettes.dark.length;
+      const theme = applyAccentTokens(themeIdx);
       appendLines([
         { text: `[SYSTEM] Switched workstation accent to ${theme.name} (${theme.hex})`, type: 'success' },
         { text: '', type: 'empty' }
@@ -2493,8 +2364,7 @@
           { text: '╭─ Available Commands ──────────────────────────────────────────', type: 'header' },
           { text: '', type: 'empty' },
           { text: '│  help           Show this interactive help manual', type: 'output' },
-          { text: '│  ask <query>    Ask Byte (robot assistant) about skills & work', type: 'output' },
-          { text: '│  pet [action]   Interact with Byte (pat, feed, sleep, patrol, hide)', type: 'output' },
+          { text: '│  mode [d|l]     Switch between dark and light mode', type: 'output' },
           { text: '│  sound [on|off] Toggle subtle Web Audio terminal sound FX', type: 'output' },
           { text: '│  neofetch       Render system specs, hardware & AI environment', type: 'output' },
           { text: '│  about          Display biographical summary & background', type: 'output' },
@@ -2507,7 +2377,6 @@
           { text: '│  contact        Show email, phone, location & profiles', type: 'output' },
           { text: '│  ls             List virtual filesystem directory contents', type: 'output' },
           { text: '│  cat <file>     Display contents of a specified file', type: 'output' },
-          { text: '│  pdf            Print or export resume as PDF', type: 'output' },
           { text: '│  theme          Cycle workstation accent color', type: 'output' },
           { text: '│  clear          Purge terminal scrollback buffer', type: 'output' },
           { text: '│  sudo hire-me   Unlock career offer letter & direct line', type: 'output' },
@@ -2676,7 +2545,12 @@
             { text: '│    • 128+ MB/s transfer speed, 0 ms message latency, 100% connection success', type: 'output' },
             { text: '│    • Repo: https://github.com/preethamaleti/LanShare', type: 'info' },
             { text: '', type: 'empty' },
-            { text: '│ 7. FINCTRL AI: Intelligent Finance Controller', type: 'output' },
+            { text: '│ 7. Welding Defect Detection: Multi-Scale CNN [COMPUTER VISION]', type: 'success' },
+            { text: '│    Stack: PyTorch, Multi-Scale CNN, Flask, Python', type: 'output' },
+            { text: '│    • Parallel 3x3, 5x5 & 7x7 receptive fields for weld seam NDT inspection', type: 'output' },
+            { text: '│    • Repo: https://github.com/preethamaleti/Welding-Defect-Detection', type: 'info' },
+            { text: '', type: 'empty' },
+            { text: '│ 8. FINCTRL AI: Intelligent Finance Controller', type: 'output' },
             { text: '│    Stack: FastAPI, React.js, Node.js, SQLite', type: 'output' },
             { text: '│    • Multi-gateway ledger reconciliation, cash forecasting & anomaly alerts', type: 'output' },
             { text: '│    • Repo: https://github.com/preethamaleti/finance-controller', type: 'info' },
@@ -2765,7 +2639,7 @@
           { text: 'total 64', type: 'muted' },
           { text: '-rw-r--r--  1 preetham preetham  2.1K  Oct 27 09:00  README.md', type: 'output' },
           { text: '-rw-r--r--  1 preetham preetham  4.8K  Oct 27 09:00  resume.txt', type: 'success' },
-          { text: 'drwxr-xr-x  7 preetham preetham   224  Oct 27 09:00  projects/', type: 'info' },
+          { text: 'drwxr-xr-x  8 preetham preetham   256  Oct 27 09:00  projects/', type: 'info' },
           { text: 'drwxr-xr-x  7 preetham preetham   224  Oct 27 09:00  skills/', type: 'info' },
           { text: '-rwxr-xr-x  1 preetham preetham  1.2K  Oct 27 09:00  hire_preetham.sh*', type: 'warning' },
           { text: '-rw-r--r--  1 preetham preetham   512  Oct 27 09:00  contact.json', type: 'output' },
@@ -2874,6 +2748,16 @@
               { text: '• Sub-millisecond (< 1ms) full-text SQLite search, 0% idle CPU & 20MB footprint.', type: 'output' },
               { text: '• Live App & Interactive Simulator: https://synapse-thememory.vercel.app/#', type: 'warning' },
               { text: '• GitHub Repo: https://github.com/preethamaleti/synapse-thememory', type: 'info' },
+              { text: '', type: 'empty' }
+            ];
+          }
+          if (file.includes('welding')) {
+            return [
+              { text: '# Welding Defect Detection: Multi-Scale CNN', type: 'header' },
+              { text: 'Tech: PyTorch, Multi-Scale CNN, Flask, Python', type: 'info' },
+              { text: '• Custom MultiScaleCNN with parallel 3x3, 5x5 & 7x7 receptive fields.', type: 'output' },
+              { text: '• Automated visual weld seam defect classification via Flask REST API.', type: 'output' },
+              { text: '• GitHub Repo: https://github.com/preethamaleti/Welding-Defect-Detection', type: 'info' },
               { text: '', type: 'empty' }
             ];
           }
@@ -3063,63 +2947,6 @@
         ]
       },
 
-      ask: {
-        desc: 'Ask Byte (robot assistant) a question about Preetham',
-        handler: (args) => {
-          const query = (args || []).join(' ').trim();
-          if (!query) {
-            return [
-              { text: '[byte] Ask me anything! Examples:', type: 'info' },
-              { text: '  • ask what did you build at Armour AI?', type: 'output' },
-              { text: '  • ask tell me about Synapse macOS', type: 'output' },
-              { text: '  • ask what is your tech stack?', type: 'output' },
-              { text: '', type: 'empty' }
-            ];
-          }
-          runBotAssistantQuery(query);
-          return [];
-        }
-      },
-      bot: { handler: (args) => commands.ask.handler(args) },
-      ai: { handler: (args) => commands.ask.handler(args) },
-
-      pet: {
-        desc: 'Interact with Byte companion: pet [pat|feed|sleep|patrol|hide|show]',
-        handler: (args) => {
-          const action = ((args && args[0]) || 'status').toLowerCase();
-          if (action === 'hide' || action === 'off') {
-            setBotVisibility(false);
-            return [{ text: '[byte] Going stealth mode. Type "pet show" to bring me back.', type: 'muted' }, { text: '', type: 'empty' }];
-          }
-          if (action === 'show' || action === 'on') {
-            setBotVisibility(true);
-            setBotMood('happy', 'back online!');
-            return [{ text: '[byte] Back online and ready to help!', type: 'success' }, { text: '', type: 'empty' }];
-          }
-          if (action === 'pat' || action === 'feed') {
-            setBotVisibility(true);
-            setBotMood('happy', action === 'feed' ? 'yum! +1 RAM' : '^ ◡ ^');
-            playSound('chirp');
-            return [{ text: `[byte] ${action === 'feed' ? 'Consumed 128KB of clean JSON. Happy!' : '*happy beep* Thanks for the pat!'}`, type: 'success' }, { text: '', type: 'empty' }];
-          }
-          if (action === 'sleep') {
-            setBotVisibility(true);
-            setBotMood('sleep', 'zzz...');
-            return [{ text: '[byte] Entering low-power sleep mode (0.0% idle CPU).', type: 'muted' }, { text: '', type: 'empty' }];
-          }
-          if (action === 'patrol') {
-            setBotVisibility(true);
-            triggerRoverPatrol(2200);
-            return [{ text: '[byte] Deploying prompt-line rover for patrol sweep...', type: 'info' }, { text: '', type: 'empty' }];
-          }
-          setBotVisibility(true);
-          return [
-            { text: `[byte] Current mood: ${botMood}. Commands: pet pat | feed | sleep | patrol | hide | show`, type: 'info' },
-            { text: '', type: 'empty' }
-          ];
-        }
-      },
-
       sound: {
         desc: 'Toggle terminal Web Audio FX: sound [on|off]',
         handler: (args) => {
@@ -3134,16 +2961,21 @@
         }
       },
 
-      pdf: {
-        desc: 'Print or export resume as PDF',
-        handler: () => {
-          setTimeout(() => window.print(), 200);
+      mode: {
+        desc: 'Switch between dark and light mode: mode [dark|light]',
+        handler: (args) => {
+          const arg = args && args[0] ? args[0].toLowerCase() : null;
+          if (arg === 'light' || arg === 'l') applyColorMode('light');
+          else if (arg === 'dark' || arg === 'd') applyColorMode('dark');
+          else toggleColorMode();
           return [
-            { text: '[SYSTEM] Opening clean print / PDF resume export...', type: 'info' },
+            { text: `[SYSTEM] Switched appearance to ${colorMode.toUpperCase()} mode`, type: 'success' },
             { text: '', type: 'empty' }
           ];
         }
-      }
+      },
+      dark: { handler: () => commands.mode.handler(['dark']) },
+      light: { handler: () => commands.mode.handler(['light']) }
     };
 
     // Web Audio Synthesizer (zero external assets, muted by default)
@@ -3222,230 +3054,6 @@
       } catch (_) {}
     }
 
-    // Byte Micro-Bot & Prompt-Line Patrol Rover Controller
-    const terminalBot = document.getElementById('terminalBot');
-    const terminalBotBubble = document.getElementById('terminalBotBubble');
-    const promptRover = document.getElementById('promptRover');
-    let botMood = 'idle';
-    let botBubbleTimer = null;
-    let botSleepTimer = null;
-    let botMoodResetTimer = null;
-    let roverTimer = null;
-
-    function setBotVisibility(visible) {
-      if (!terminalBot) return;
-      terminalBot.classList.toggle('is-hidden', !visible);
-    }
-
-    function showBotBubble(msg, duration = 2200) {
-      if (!terminalBotBubble || !msg) return;
-      terminalBotBubble.textContent = msg;
-      terminalBotBubble.classList.add('visible');
-      clearTimeout(botBubbleTimer);
-      botBubbleTimer = setTimeout(() => {
-        terminalBotBubble.classList.remove('visible');
-      }, duration);
-    }
-
-    function resetSleepTimer() {
-      clearTimeout(botSleepTimer);
-      botSleepTimer = setTimeout(() => {
-        if (botMood !== 'thinking') {
-          setBotMood('sleep');
-        }
-      }, 30000);
-    }
-
-    function setBotMood(mood, bubbleText = '') {
-      botMood = mood;
-      if (terminalBot) {
-        terminalBot.setAttribute('data-mood', mood);
-      }
-      if (bubbleText) {
-        showBotBubble(bubbleText);
-      }
-      clearTimeout(botMoodResetTimer);
-      if (mood === 'happy' || mood === 'typing') {
-        botMoodResetTimer = setTimeout(() => {
-          if (botMood === mood) {
-            setBotMood('idle');
-          }
-        }, mood === 'happy' ? 2200 : 1200);
-      }
-      if (mood !== 'sleep') {
-        resetSleepTimer();
-      }
-    }
-
-    function triggerRoverPatrol(durationMs = 700) {
-      if (!promptRover) return;
-      promptRover.classList.add('thinking');
-      setBotMood('thinking', 'thinking...');
-      clearTimeout(roverTimer);
-      roverTimer = setTimeout(() => {
-        promptRover.classList.remove('thinking');
-        setBotMood('happy', 'done!');
-      }, durationMs);
-    }
-
-    const botQuips = ['ready!', 'try: ask <question>', 'drag divider to resize', 'press ⌘K anytime', '*beep*'];
-    let quipIdx = 0;
-    function patBot() {
-      const msg = botQuips[quipIdx % botQuips.length];
-      quipIdx++;
-      setBotMood('happy', msg);
-      playSound('chirp');
-    }
-
-    // Offline Client-Side Portfolio Assistant (Option C: ask <question>)
-    const portfolioKnowledge = [
-      {
-        keywords: ['armour', 'intern', 'internship', 'work', 'experience', 'job', 'workflow', 'lead', 'loan', 'banking', 'company'],
-        title: 'Armour AI — Software Engineering Intern (May 2026 – Present)',
-        lines: [
-          '• Building an agentic workflow management platform enabling businesses to configure workflows for lead management and loan processing, generating a dedicated app per workflow.',
-          '• Built backend REST APIs (FastAPI) for workflow execution, node config, and LLM orchestration with embedding-based retrieval and context injection.',
-          '• Diagnosed and resolved workflow failures via root-cause analysis.'
-        ]
-      },
-      {
-        keywords: ['synapse', 'clipboard', 'macos', 'swift', 'swiftui', 'appkit', 'ocr', 'vision', 'paste'],
-        title: 'Synapse — Intelligent Clipboard for macOS',
-        lines: [
-          '• Native macOS clipboard manager in Swift & AppKit with < 1ms SQLite FTS5 search across 10,000+ clips, 0.0% idle CPU, and 20MB memory.',
-          '• 100% on-device Apple Vision OCR, auto-paste via Accessibility APIs, syntax detection (6+ languages), and credential masking.',
-          '• Live Site: https://synapse-thememory.vercel.app/# | Repo: https://github.com/preethamaleti/synapse-thememory'
-        ]
-      },
-      {
-        keywords: ['rag', 'hybrid', 'qdrant', 'bm25', 'rrf', 'ollama', 'rerank', 'pdf'],
-        title: 'Hybrid RAG System',
-        lines: [
-          '• Combines dense vector search (Qdrant) with BM25 keyword search, merged via Reciprocal Rank Fusion (RRF) and cross-encoder reranking.',
-          '• Supports page-level PDF ingestion, metadata filtering, and real-time streaming FastAPI endpoints powered by Ollama.'
-        ]
-      },
-      {
-        keywords: ['lanshare', 'lan', 'docker', 'file', 'sharing', 'socket', 'network'],
-        title: 'LanShare — Offline LAN File Sharing Platform',
-        lines: [
-          '• Full-stack offline LAN sharing with real-time messaging, host auth, and chunked checksummed transfer (128+ MB/s, 0 ms latency).',
-          '• Docker: docker pull preethamaleti/lanshare:latest | Repo: https://github.com/preethamaleti/LanShare'
-        ]
-      },
-      {
-        keywords: ['nuclear', 'nuclei', 'qwen', 'grpo', 'cpt', 'faiss', 'scientific'],
-        title: 'NuclearGPT — Domain Scientific LLM',
-        lines: [
-          '• Fine-tuned Qwen2.5-3B using CPT & GRPO reinforcement learning on nuclear-domain datasets, paired with a FAISS RAG pipeline and FastAPI/React UI.',
-          '• Repo: https://github.com/preethamaleti/NucleiGPT'
-        ]
-      },
-      {
-        keywords: ['scene', 'crime', 'solver', 'forensic', 'clip', 'blip', 'vision'],
-        title: 'Scene Solver & Vision-to-Story Generator',
-        lines: [
-          '• Scene Solver: Multimodal crime analysis pipeline with BLIP & CLIP (https://github.com/preethamaleti/CrimeSceneSolver).',
-          '• Vision-to-Story Generator: Technovate Hackathon Finalist pairing BLIP image captioning with a lightweight LLM.'
-        ]
-      },
-      {
-        keywords: ['finctrl', 'finance', 'ledger', 'reconciliation', 'treasury', 'budget'],
-        title: 'FINCTRL AI — Finance Controller',
-        lines: [
-          '• Multi-gateway ledger reconciliation, cash forecasting, expense categorization, and anomaly alerts using FastAPI, React, Node.js, and SQLite.',
-          '• Repo: https://github.com/preethamaleti/finance-controller'
-        ]
-      },
-      {
-        keywords: ['skill', 'skills', 'stack', 'tech', 'language', 'languages', 'python', 'java', 'fastapi', 'pytorch', 'framework'],
-        title: 'Technical Stack & Core Skills',
-        lines: [
-          '• GenAI / RAG: RAG Pipelines, Agentic AI, Qdrant, Hybrid Search (Dense + BM25), RRF, Cross-Encoder, Ollama.',
-          '• AI / ML: PyTorch, TensorFlow, Sentence-Transformers, OpenCV, BLIP, CLIP.',
-          '• Languages & Backend: Python, Swift, Java, C, JavaScript | FastAPI, Flask, Node.js, Express.js, Spring Boot.',
-          '• Data & DevOps: React.js, SwiftUI, AppKit, SQLite, MongoDB, Docker, Git, CI/CD.'
-        ]
-      },
-      {
-        keywords: ['education', 'college', 'ngit', 'cgpa', 'gpa', 'degree', 'btech', 'narayana', 'leetcode', 'cert', 'certificate', 'hackathon'],
-        title: 'Education, LeetCode & Honors',
-        lines: [
-          '• B.Tech in AI & ML at Neil Gogte Institute of Technology, Hyderabad (2023–2027) — CGPA: 9.03 / 10.0.',
-          '• Narayana Junior College (2021–2023) — 97.1% | 200+ LeetCode solved | Technovate Hackathon Finalist.',
-          '• Certifications: NPTEL Machine Learning, NPTEL Python DSA, DeepLearning.AI Advanced Learning Algorithms.'
-        ]
-      },
-      {
-        keywords: ['contact', 'email', 'phone', 'hire', 'reach', 'linkedin', 'github', 'location', 'hyderabad', 'available'],
-        title: 'Contact & Availability',
-        lines: [
-          '• Open to Generative AI & Software Engineering / Backend roles (Hyderabad, India).',
-          '• Email: preethamaleti2005@gmail.com | Phone: +91 9390887167',
-          '• GitHub: https://github.com/preethamaleti | LinkedIn: https://www.linkedin.com/in/preetham-aleti/'
-        ]
-      }
-    ];
-
-    function runBotAssistantQuery(rawQuery) {
-      const q = rawQuery.toLowerCase();
-      const tokens = q.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
-
-      // Show thinking status & patrol rover along the prompt border
-      const thinkingEl = document.createElement('div');
-      thinkingEl.className = 'term-line muted';
-      thinkingEl.textContent = '[byte] scanning dossier & patrolling prompt line...';
-      terminalBody.appendChild(thinkingEl);
-      terminalBody.scrollTop = terminalBody.scrollHeight;
-
-      if (promptRover) promptRover.classList.add('thinking');
-      setBotMood('thinking', 'searching...');
-
-      setTimeout(() => {
-        if (promptRover) promptRover.classList.remove('thinking');
-        if (thinkingEl.parentNode) thinkingEl.remove();
-
-        // Score entries
-        const scored = portfolioKnowledge
-          .map(entry => {
-            let score = 0;
-            for (const kw of entry.keywords) {
-              if (q.includes(kw)) score += 3;
-              if (tokens.includes(kw)) score += 2;
-            }
-            return { entry, score };
-          })
-          .filter(item => item.score > 0)
-          .sort((a, b) => b.score - a.score);
-
-        if (!scored.length) {
-          setBotMood('idle', 'try: skills or armour');
-          playSound('tick');
-          appendLines([
-            { text: `[byte] I couldn't find a direct match for "${rawQuery}".`, type: 'warning' },
-            { text: 'Try asking about: Armour AI, Hybrid RAG, Synapse, LanShare, NuclearGPT, tech stack, CGPA, or contact.', type: 'output' },
-            { text: '', type: 'empty' }
-          ]);
-          return;
-        }
-
-        const topMatches = scored.slice(0, 2);
-        const out = [{ text: `[byte] ${topMatches[0].entry.title}`, type: 'success' }];
-        topMatches.forEach((m, idx) => {
-          if (idx > 0) {
-            out.push({ text: '', type: 'empty' });
-            out.push({ text: `[byte] Related: ${m.entry.title}`, type: 'info' });
-          }
-          m.entry.lines.forEach(line => out.push({ text: line, type: 'output' }));
-        });
-        out.push({ text: '', type: 'empty' });
-
-        setBotMood('happy', 'found it!');
-        playSound('chirp');
-        appendLines(out);
-      }, 650);
-    }
-
     // Project Category Filter
     function filterProjects(category, btnEl) {
       document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
@@ -3483,21 +3091,20 @@
     let paletteIndex = 0;
 
     const paletteActions = [
-      { label: 'Ask Byte: What did you build at Armour AI?', group: 'Assistant', icon: 'fas fa-robot', run: () => runInteractiveCommand('ask what did you build at Armour AI?') },
+      { label: 'Toggle Dark / Light Mode', group: 'Appearance', icon: 'fas fa-circle-half-stroke', run: () => toggleColorMode() },
       { label: 'Jump to Experience', group: 'Section', icon: 'fas fa-briefcase', run: () => scrollToSection('experience') },
       { label: 'Jump to Selected Work', group: 'Section', icon: 'fas fa-layer-group', run: () => scrollToSection('projects') },
       { label: 'Jump to Skills', group: 'Section', icon: 'fas fa-sliders', run: () => scrollToSection('skills') },
       { label: 'Jump to Education & Honors', group: 'Section', icon: 'fas fa-graduation-cap', run: () => scrollToSection('education') },
       { label: 'Jump to Contact', group: 'Section', icon: 'fas fa-address-card', run: () => scrollToSection('contact') },
-      { label: 'Print / Save Resume as PDF', group: 'Export', icon: 'fas fa-file-pdf', run: () => window.print() },
       { label: 'Copy Email (preethamaleti2005@gmail.com)', group: 'Copy', icon: 'fas fa-envelope', run: () => copyToClipboard('preethamaleti2005@gmail.com', 'Email copied to clipboard!') },
       { label: 'Copy Phone (+91 9390887167)', group: 'Copy', icon: 'fas fa-phone', run: () => copyToClipboard('+91 9390887167', 'Phone number copied!') },
       { label: 'Open Synapse Live App', group: 'Link', icon: 'fab fa-apple', run: () => window.open('https://synapse-thememory.vercel.app/#', '_blank', 'noopener') },
+      { label: 'Open Welding Defect Detection Repo', group: 'Link', icon: 'fab fa-github', run: () => window.open('https://github.com/preethamaleti/Welding-Defect-Detection', '_blank', 'noopener') },
       { label: 'Open GitHub Profile', group: 'Link', icon: 'fab fa-github', run: () => window.open('https://github.com/preethamaleti', '_blank', 'noopener') },
       { label: 'Open LinkedIn Profile', group: 'Link', icon: 'fab fa-linkedin', run: () => window.open('https://www.linkedin.com/in/preetham-aleti/', '_blank', 'noopener') },
       { label: 'Run neofetch in Terminal', group: 'Terminal', icon: 'fas fa-terminal', run: () => runInteractiveCommand('neofetch') },
       { label: 'Run cat resume.txt in Terminal', group: 'Terminal', icon: 'fas fa-file-lines', run: () => runInteractiveCommand('cat resume.txt') },
-      { label: 'Send Prompt-Line Rover on Patrol', group: 'Bot', icon: 'fas fa-robot', run: () => runInteractiveCommand('pet patrol') },
       { label: 'Toggle Expand / Restore Terminal', group: 'Layout', icon: 'fas fa-expand-alt', run: () => toggleTerminalExpand() },
       { label: 'Switch Workstation Accent Theme', group: 'Layout', icon: 'fas fa-palette', run: () => cycleTerminalTheme() },
       { label: 'Toggle Terminal Sound FX', group: 'Audio', icon: 'fas fa-volume-high', run: () => toggleSound() }
@@ -3655,7 +3262,7 @@
       // Echo command line
       const echoDiv = document.createElement('div');
       echoDiv.className = 'term-line prompt-line';
-      echoDiv.innerHTML = `<span class="term-prompt-user">guest</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span> <span class="term-cmd-text">${escapeHtml(trimmed)}</span>`;
+      echoDiv.innerHTML = `<span class="term-prompt-user">guest</span><span style="color: var(--text3);">@</span><span class="term-prompt-user">preetham</span><span style="color: var(--text3);">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span> <span class="term-cmd-text">${escapeHtml(trimmed)}</span>`;
       terminalBody.appendChild(echoDiv);
 
       // Save to history
@@ -3669,9 +3276,8 @@
       if (commands[cmdName]) {
         const result = commands[cmdName].handler(args);
         if (cmdName === 'sudo' && args.join(' ').toLowerCase() === 'hire-me') {
-          setBotMood('happy', 'offer dispatched!');
           playSound('chirp');
-        } else if (cmdName !== 'ask' && cmdName !== 'bot' && cmdName !== 'ai') {
+        } else {
           playSound('enter');
         }
         if (result && result.length) {
@@ -3680,7 +3286,7 @@
       } else {
         playSound('error');
         appendLines([
-          { text: `bash: ${cmdName}: command not found. Type 'help' or 'ask <question>'.`, type: 'error' },
+          { text: `bash: ${cmdName}: command not found. Type 'help' for available commands.`, type: 'error' },
           { text: '', type: 'empty' }
         ]);
       }
@@ -3704,7 +3310,6 @@
 
     // Key event listeners for input
     terminalInput.addEventListener('input', () => {
-      setBotMood('typing');
       playSound('tick');
     });
 
@@ -3751,7 +3356,6 @@
         toastMsg.textContent = message || 'Copied to clipboard!';
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2400);
-        setBotMood('happy', 'copied!');
         playSound('chirp');
 
         if (triggerEl) {
@@ -3781,7 +3385,7 @@
           text: '█▀█ █▀█ █▀▀ █▀▀ ▀█▀ █ █ ▄▀█ █▀▄▀█\n█▀▀ █▀▄ ██▄ ██▄  █  █▀█ █▀█ █ ▀ █'
         },
         { text: 'Aleti Sai Preetham Reddy — NGIT | Armour AI Intern', type: 'header' },
-        { text: 'Type "help", "projects", or "ask <question>" to query Byte.', type: 'info' },
+        { text: 'Type "help", "projects", or "cat resume.txt" to explore.', type: 'info' },
         { text: '', type: 'empty' }
       ]);
     }
@@ -3789,6 +3393,12 @@
     // Auto-initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        const savedMode = localStorage.getItem('portfolio_color_mode');
+        if (savedMode === 'light' || savedMode === 'dark') {
+          applyColorMode(savedMode, false);
+        } else {
+          applyColorMode('dark', false);
+        }
         const savedWidth = parseFloat(localStorage.getItem('portfolio_terminal_width'));
         if (!Number.isNaN(savedWidth)) {
           setTerminalWidth(savedWidth, false);
@@ -3796,7 +3406,6 @@
       } catch (_) {}
       updateActiveNavLink();
       updateSoundBtnUI();
-      resetSleepTimer();
       initWelcomeBanner();
     });
   </script>
