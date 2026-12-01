@@ -23,57 +23,48 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --bg: #030303;
-      --surface: #0a0a0a;
-      --surface2: #121212;
-      --surface3: #181818;
-      --panel-bg: rgba(10, 10, 10, 0.95);
+      --bg: #0b0d10;
+      --surface: #11141a;
+      --surface2: #161a22;
+      --surface3: #1c212b;
+      --panel-bg: #080a0d;
       --panel-border: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(255, 255, 255, 0.18);
-      --border-strong: rgba(255, 255, 255, 0.25);
-      
-      --accent: #ffffff;
-      --accent-dim: rgba(255, 255, 255, 0.1);
-      --accent-glow: rgba(255, 255, 255, 0.05);
-      --accent2: #94a3b8;
-      --accent2-dim: rgba(148, 163, 184, 0.1);
-      
-      --terminal-green: #86efac;
-      --terminal-cyan: #7dd3fc;
-      --terminal-yellow: #fde047;
-      --terminal-red: #fca5a5;
-      --terminal-purple: #c084fc;
-      --terminal-prompt: #86efac;
-      --terminal-orange: #fdba74;
-      
-      --text: #ffffff;
-      --text2: #a1a1aa;
-      --text3: #71717a;
-      --muted: #3f3f46;
-      
-      --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
-      --font-body: "Inter", sans-serif;
+
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-border: rgba(56, 189, 248, 0.28);
+
+      --terminal-green: #34d399;
+      --terminal-cyan: #38bdf8;
+      --terminal-yellow: #fbbf24;
+      --terminal-red: #f87171;
+      --terminal-purple: #a78bfa;
+      --terminal-prompt: #38bdf8;
+
+      --text: #f3f4f6;
+      --text2: #a1a8b3;
+      --text3: #8e96a4;
+
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "JetBrains Mono", monospace;
-      
+
       --space-xs: 4px;
       --space-sm: 8px;
       --space-md: 14px;
       --space-lg: 20px;
       --space-xl: 28px;
       --space-2xl: 40px;
-      --space-3xl: 56px;
-      
+
       --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-md: 8px;
+      --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -89,15 +80,25 @@
       height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
+      font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.6;
       overflow: hidden;
     }
 
     ::selection {
-      background: rgba(134, 239, 172, 0.25);
+      background: rgba(56, 189, 248, 0.22);
       color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
     }
 
     /* Custom Scrollbar */
@@ -116,41 +117,45 @@
       background: rgba(255, 255, 255, 0.24);
     }
 
-    /* Two-Panel Layout */
+    /* Two-Panel Workstation Layout */
     .portfolio-layout {
       display: grid;
-      grid-template-columns: 53fr 47fr;
+      grid-template-columns: 52fr 48fr;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
       background: var(--bg);
     }
 
-    /* Left Panel: Content Document */
+    /* Mobile Switcher Bar */
+    .mobile-tab-bar {
+      display: none;
+    }
+
+    /* Left Panel: Clean Editorial Dossier */
     .left-panel {
       height: 100vh;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: var(--space-2xl) var(--space-2xl) var(--space-3xl);
-      background: radial-gradient(circle at 10% 20%, rgba(20, 20, 20, 0.4) 0%, transparent 60%);
+      padding: 44px 40px 64px;
       scroll-behavior: smooth;
     }
 
     .left-panel__inner {
-      max-width: 680px;
+      max-width: 660px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: var(--space-2xl);
+      gap: 44px;
     }
 
     /* Header Profile */
     .profile-header {
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      gap: 18px;
+      padding-bottom: 32px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: var(--space-2xl);
     }
 
     .status-badge {
@@ -158,211 +163,148 @@
       align-items: center;
       gap: 8px;
       align-self: flex-start;
-      padding: 5px 12px;
-      background: rgba(134, 239, 172, 0.06);
-      border: 1px solid rgba(134, 239, 172, 0.2);
+      padding: 4px 10px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.22);
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.05em;
+      font-size: 11.5px;
       color: var(--terminal-green);
       font-weight: 500;
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--terminal-green);
-      box-shadow: 0 0 10px var(--terminal-green);
-      animation: blink-dot 2s infinite ease-in-out;
+      box-shadow: 0 0 8px var(--terminal-green);
+      animation: blink-dot 2.2s infinite ease-in-out;
     }
 
     @keyframes blink-dot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .profile-top {
       display: flex;
       align-items: center;
-      gap: var(--space-lg);
-    }
-
-    .avatar-wrapper {
-      position: relative;
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02));
-      flex-shrink: 0;
+      gap: 18px;
     }
 
     .avatar-img {
-      width: 100%;
-      height: 100%;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      background: #111;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      flex-shrink: 0;
     }
 
     .profile-title-group {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .profile-header h1 {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     .profile-role {
-      font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text2);
     }
 
-    .profile-location {
+    .profile-meta-line {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 14px;
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text3);
       margin-top: 2px;
     }
 
-    .profile-location i {
-      color: var(--terminal-green);
+    .profile-meta-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-meta-line i {
+      color: var(--accent);
       font-size: 11px;
     }
 
     .profile-bio {
-      font-size: 13.5px;
+      max-width: 62ch;
+      font-size: 14px;
       color: var(--text2);
       line-height: 1.65;
-      background: rgba(255, 255, 255, 0.02);
-      border-left: 2px solid var(--terminal-green);
-      padding: var(--space-md) var(--space-lg);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      margin-top: 4px;
     }
 
-    .profile-bio strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Actions & Social Bar */
+    /* Actions Bar */
     .profile-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-top: var(--space-xs);
+      gap: 8px;
+      margin-top: 4px;
     }
 
     .btn-action {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 7px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
       text-decoration: none;
-      transition: all var(--transition-fast);
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
       cursor: pointer;
       border: 1px solid var(--border);
-      background: var(--surface2);
+      background: var(--surface);
       color: var(--text2);
     }
 
     .btn-action:hover {
-      background: var(--surface3);
-      color: #ffffff;
+      background: var(--surface2);
+      color: var(--text);
       border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-action--primary {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-      font-weight: 600;
-    }
-    .btn-action--primary:hover {
-      background: #e4e4e7;
-      color: #000000;
-      border-color: #e4e4e7;
     }
 
     .btn-action--terminal {
-      background: rgba(134, 239, 172, 0.08);
-      color: var(--terminal-green);
-      border-color: rgba(134, 239, 172, 0.25);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
     }
+
     .btn-action--terminal:hover {
-      background: rgba(134, 239, 172, 0.16);
+      background: rgba(56, 189, 248, 0.16);
       color: #ffffff;
-      border-color: var(--terminal-green);
+      border-color: var(--accent);
     }
 
-    /* Metric Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      padding: var(--space-md);
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .stat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .stat-val {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .stat-val.highlight {
-      color: var(--terminal-green);
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text3);
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    /* Section Headers */
+    /* Section Headings */
     .section-heading {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-      color: #ffffff;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
       letter-spacing: -0.01em;
-      margin-bottom: var(--space-md);
+      margin-bottom: 18px;
     }
 
     .section-heading::after {
@@ -372,155 +314,105 @@
       background: var(--border);
     }
 
-    .section-heading-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--terminal-green);
-      font-weight: 500;
-      background: rgba(134, 239, 172, 0.08);
-      border: 1px solid rgba(134, 239, 172, 0.2);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    /* Experience Timeline */
-    .experience-list {
+    /* Experience (Editorial Block, No Heavy Card Box) */
+    .experience-entry {
+      padding-left: 18px;
+      border-left: 2px solid var(--accent);
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      gap: 10px;
     }
 
-    .timeline-item {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: var(--space-lg);
-      transition: all var(--transition-fast);
-    }
-
-    .timeline-item:hover {
-      border-color: var(--border-hover);
-      background: var(--surface2);
-      transform: translateY(-1px);
-    }
-
-    .timeline-header {
+    .entry-header {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: var(--space-md);
-    }
-
-    .timeline-title-row {
-      display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .timeline-role {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .timeline-company {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--terminal-green);
+    .entry-title {
+      font-size: 15.5px;
       font-weight: 600;
+      color: var(--text);
     }
 
-    .timeline-period {
+    .entry-period {
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text3);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 3px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
     }
 
-    .timeline-bullets {
+    .entry-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .clean-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-top: 2px;
     }
 
-    .timeline-bullet {
+    .clean-bullet {
       position: relative;
-      padding-left: 18px;
-      font-size: 13px;
+      padding-left: 16px;
+      font-size: 13.5px;
       color: var(--text2);
       line-height: 1.6;
     }
 
-    .timeline-bullet::before {
-      content: "▹";
+    .clean-bullet::before {
+      content: "–";
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--terminal-green);
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    .timeline-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: var(--space-md);
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--border);
-    }
-
-    .timeline-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
       color: var(--text3);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 4px;
+      font-family: var(--font-mono);
     }
 
-    /* Projects Grid */
+    .inline-stack {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text3);
+      margin-top: 4px;
+    }
+
+    /* Projects Grid (Flagship + 2-Column Secondary) */
     .projects-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-md);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: var(--space-lg);
-      transition: all var(--transition-fast);
+      padding: 18px;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
       display: flex;
       flex-direction: column;
-      gap: var(--space-sm);
-      position: relative;
+      gap: 10px;
+    }
+
+    .project-card.flagship {
+      grid-column: 1 / -1;
+      padding: 20px;
+    }
+
+    .project-card.featured {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.04) 0%, var(--surface) 100%);
     }
 
     .project-card:hover {
       border-color: var(--border-hover);
       background: var(--surface2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-
-    .project-card.featured {
-      border-color: rgba(134, 239, 172, 0.25);
-      background: linear-gradient(180deg, rgba(134, 239, 172, 0.03) 0%, var(--surface) 100%);
-    }
-
-    .project-card.featured:hover {
-      border-color: rgba(134, 239, 172, 0.45);
     }
 
     .project-card__top {
@@ -530,33 +422,19 @@
       gap: 8px;
     }
 
-    .project-badge-pill {
+    .project-kind {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 500;
-      color: var(--terminal-cyan);
-      background: rgba(125, 211, 252, 0.08);
-      border: 1px solid rgba(125, 211, 252, 0.2);
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: var(--text3);
     }
 
-    .project-badge-pill.ai {
-      color: var(--terminal-green);
-      background: rgba(134, 239, 172, 0.08);
-      border-color: rgba(134, 239, 172, 0.2);
+    .project-kind.accent {
+      color: var(--accent);
     }
 
-    .project-badge-pill.hackathon {
+    .project-kind.highlight {
       color: var(--terminal-yellow);
-      background: rgba(253, 224, 71, 0.08);
-      border-color: rgba(253, 224, 71, 0.2);
-    }
-
-    .project-badge-pill.featured-tag {
-      color: var(--terminal-purple);
-      background: rgba(192, 132, 252, 0.08);
-      border-color: rgba(192, 132, 252, 0.2);
     }
 
     .project-links {
@@ -570,17 +448,24 @@
       font-size: 14px;
       transition: color var(--transition-fast);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
+
     .project-link-icon:hover {
-      color: #ffffff;
+      color: var(--text);
     }
 
     .project-title {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
       line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .project-card:not(.flagship) .project-title {
+      font-size: 14.5px;
     }
 
     .project-bullets {
@@ -588,31 +473,31 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 4px;
     }
 
     .project-bullet {
       position: relative;
-      padding-left: 16px;
+      padding-left: 14px;
       font-size: 13px;
       color: var(--text2);
       line-height: 1.55;
     }
 
     .project-bullet::before {
-      content: "•";
+      content: "·";
       position: absolute;
       left: 2px;
       top: 0;
-      color: var(--terminal-cyan);
-      font-weight: bold;
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .project-stack {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: var(--space-xs);
+      margin-top: auto;
+      padding-top: 4px;
     }
 
     .stack-tag {
@@ -625,236 +510,203 @@
       border-radius: 4px;
     }
 
-        .docker-snippet {
+    .docker-snippet {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(13, 183, 237, 0.05);
-      border: 1px solid rgba(13, 183, 237, 0.22);
+      width: 100%;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.2);
       padding: 7px 11px;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: #7dd3fc;
+      color: var(--accent);
       cursor: pointer;
-      transition: all var(--transition-fast);
-      margin-top: 6px;
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+      text-align: left;
     }
+
     .docker-snippet:hover {
-      background: rgba(13, 183, 237, 0.12);
-      border-color: rgba(13, 183, 237, 0.45);
+      background: rgba(56, 189, 248, 0.11);
+      border-color: rgba(56, 189, 248, 0.42);
       color: #ffffff;
     }
+
     .docker-snippet code {
       font-family: inherit;
       color: inherit;
-      letter-spacing: -0.01em;
     }
+
     .docker-snippet .copy-hint {
       font-size: 10.5px;
       color: var(--text3);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: color var(--transition-fast);
+      flex-shrink: 0;
     }
+
     .docker-snippet:hover .copy-hint {
       color: var(--terminal-green);
     }
 
-    .project-cli-trigger {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text3);
+    .project-actions-row {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      cursor: pointer;
-      width: fit-content;
-      transition: color var(--transition-fast);
-    }
-    .project-cli-trigger:hover {
-      color: var(--terminal-green);
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-md);
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: var(--space-md) var(--space-lg);
-      transition: all var(--transition-fast);
-    }
-
-    .skill-card:hover {
-      border-color: var(--border-hover);
-      background: var(--surface2);
-    }
-
-    .skill-category-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--terminal-green);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: var(--space-sm);
-    }
-
-    .skill-pills {
-      display: flex;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 6px;
+      padding-top: 2px;
     }
 
-    .skill-pill {
+    .project-cli-trigger {
+      background: transparent;
+      border: none;
+      padding: 2px 0;
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--text2);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 5px;
-      transition: all var(--transition-fast);
+      color: var(--text3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color var(--transition-fast);
     }
 
-    .skill-pill:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border-color: var(--border-hover);
+    .project-cli-trigger:hover {
+      color: var(--accent);
     }
 
-    /* Education & Achievements Cards */
-    .card-list {
+    /* Skills Specification Table */
+    .skills-table {
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      border-top: 1px solid var(--border);
     }
 
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: var(--space-lg);
-      transition: all var(--transition-fast);
+    .skill-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
     }
 
-    .info-card:hover {
-      border-color: var(--border-hover);
-      background: var(--surface2);
-    }
-
-    .info-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-
-    .info-card-title {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .info-card-period {
+    .skill-row__label {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text3);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 2px 7px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
+      font-weight: 500;
+      color: var(--text);
     }
 
-    .info-card-sub {
+    .skill-row__values {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    /* Editorial Rows for Education & Honors */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .entry-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .entry-row__sub {
       font-size: 13.5px;
       color: var(--text2);
-      margin-bottom: 6px;
     }
 
-    .info-card-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .entry-row__meta {
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text3);
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
     }
 
-    .highlight-pill {
-      color: var(--terminal-green);
-      font-weight: 600;
+    .highlight-val {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
     }
 
     /* Contact Section */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-md);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .contact-item {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: var(--space-md) var(--space-lg);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: inherit;
-      transition: all var(--transition-fast);
+      text-align: left;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
       cursor: pointer;
     }
 
     .contact-item:hover {
       border-color: var(--border-hover);
       background: var(--surface2);
-      transform: translateY(-1px);
     }
 
     .contact-item-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       overflow: hidden;
     }
 
     .contact-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--terminal-green);
-      font-size: 14px;
+      color: var(--accent);
+      font-size: 13px;
       flex-shrink: 0;
     }
 
     .contact-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
       overflow: hidden;
     }
 
@@ -862,32 +714,39 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text3);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .contact-val {
-      font-family: var(--font-body);
       font-size: 13px;
       font-weight: 500;
-      color: #ffffff;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .copy-btn {
+    .contact-trailing {
       color: var(--text3);
-      font-size: 12px;
-      padding: 6px;
-      border-radius: 4px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
+      font-size: 11.5px;
+      flex-shrink: 0;
       transition: color var(--transition-fast);
     }
-    .copy-btn:hover {
-      color: #ffffff;
+
+    .contact-item:hover .contact-trailing {
+      color: var(--text);
+    }
+
+    .dossier-footer {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text3);
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     /* Right Panel: Interactive Linux Terminal */
@@ -895,24 +754,21 @@
       height: 100vh;
       display: flex;
       flex-direction: column;
-      background: #000000;
+      background: var(--panel-bg);
       border-left: 1px solid var(--panel-border);
       position: relative;
       overflow: hidden;
     }
 
-    /* CRT scanline effect */
+    /* Subtle CRT scanline effect */
     .terminal-scanlines {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       pointer-events: none;
       background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
       background-size: 100% 3px;
       z-index: 10;
-      opacity: 0.45;
+      opacity: 0.14;
     }
 
     /* Terminal Top Bar */
@@ -921,7 +777,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      background: #0a0a0a;
+      background: #0d1015;
       border-bottom: 1px solid var(--panel-border);
       z-index: 20;
     }
@@ -937,14 +793,14 @@
       height: 11px;
       border-radius: 50%;
       cursor: pointer;
-      transition: opacity 0.2s;
+      border: none;
+      padding: 0;
+      transition: opacity var(--transition-fast);
     }
-    .control-dot:hover {
-      opacity: 0.8;
-    }
-    .control-dot.close { background: #ff5f56; border: 1px solid #e0443e; }
-    .control-dot.minimize { background: #ffbd2e; border: 1px solid #dea123; }
-    .control-dot.maximize { background: #27c93f; border: 1px solid #1aab29; }
+    .control-dot:hover { opacity: 0.8; }
+    .control-dot.close { background: #ff5f56; }
+    .control-dot.minimize { background: #ffbd2e; }
+    .control-dot.maximize { background: #27c93f; }
 
     .terminal-title {
       font-family: var(--font-mono);
@@ -957,14 +813,14 @@
     }
 
     .terminal-title i {
-      color: var(--terminal-green);
+      color: var(--accent);
       font-size: 11px;
     }
 
     .terminal-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .term-tool-btn {
@@ -976,13 +832,14 @@
       font-family: var(--font-mono);
       font-size: 11px;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all var(--transition-fast);
+      transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
     }
+
     .term-tool-btn:hover {
-      color: #ffffff;
+      color: var(--text);
       border-color: var(--border-hover);
       background: rgba(255, 255, 255, 0.05);
     }
@@ -993,8 +850,8 @@
       align-items: center;
       gap: 6px;
       padding: 8px 16px;
-      background: #080808;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: #0b0d11;
+      border-bottom: 1px solid var(--border);
       overflow-x: auto;
       z-index: 20;
       white-space: nowrap;
@@ -1013,14 +870,13 @@
       border-radius: 4px;
       color: var(--text2);
       cursor: pointer;
-      transition: all var(--transition-fast);
-      user-select: none;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
     }
 
     .cmd-pill:hover {
-      background: rgba(134, 239, 172, 0.08);
-      color: var(--terminal-green);
-      border-color: rgba(134, 239, 172, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
     }
 
     /* Terminal Body & Scrollback */
@@ -1031,7 +887,7 @@
       font-family: var(--font-mono);
       font-size: 12.5px;
       line-height: 1.55;
-      color: #d4d4d8;
+      color: #d4d8df;
       z-index: 20;
       scroll-behavior: smooth;
     }
@@ -1053,7 +909,7 @@
 
     .term-prompt-symbol {
       color: var(--terminal-prompt);
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .term-prompt-user {
@@ -1069,39 +925,17 @@
       font-weight: 600;
     }
 
-    .term-line.output {
-      color: #d4d4d8;
-    }
-
-    .term-line.success {
-      color: var(--terminal-green);
-    }
-
-    .term-line.info {
-      color: var(--terminal-cyan);
-    }
-
-    .term-line.warning {
-      color: var(--terminal-yellow);
-    }
-
-    .term-line.error {
-      color: var(--terminal-red);
-    }
-
-    .term-line.header {
-      color: #ffffff;
-      font-weight: bold;
-    }
-
-    .term-line.muted {
-      color: var(--text3);
-    }
+    .term-line.output { color: #d4d8df; }
+    .term-line.success { color: var(--terminal-green); }
+    .term-line.info { color: var(--terminal-cyan); }
+    .term-line.warning { color: var(--terminal-yellow); }
+    .term-line.error { color: var(--terminal-red); }
+    .term-line.header { color: #ffffff; font-weight: 600; }
+    .term-line.muted { color: var(--text3); }
 
     .term-line a {
       color: var(--terminal-cyan);
       text-decoration: underline;
-      cursor: pointer;
     }
     .term-line a:hover {
       color: #ffffff;
@@ -1113,7 +947,7 @@
       align-items: center;
       gap: 6px;
       padding: 12px 16px;
-      background: #080808;
+      background: #0b0d11;
       border-top: 1px solid var(--panel-border);
       z-index: 20;
     }
@@ -1145,92 +979,140 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: #18181b;
+      background: var(--surface2);
       border: 1px solid var(--terminal-green);
       color: #ffffff;
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 1000;
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .toast-popup.show {
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Mobile switcher bar (visible <= 968px) */
-    .mobile-tab-bar {
-      display: none;
-    }
-
-    /* Responsive Breakdown */
+    /* Responsive Mobile Switcher */
     @media (max-width: 968px) {
       body, html {
-        overflow: auto;
-        height: auto;
+        overflow: hidden;
+        height: 100%;
+      }
+      .mobile-tab-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 8px 12px;
+        background: #0d1015;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .mobile-tab-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        padding: 7px 12px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text3);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+      .mobile-tab-btn.active {
+        background: var(--surface2);
+        border-color: var(--border-hover);
+        color: var(--text);
       }
       .portfolio-layout {
         grid-template-columns: 1fr;
-        height: auto;
-        overflow: visible;
+        height: calc(100dvh - 49px);
       }
-      .left-panel {
-        height: auto;
-        overflow: visible;
-        padding: var(--space-xl) var(--space-md);
+      .left-panel, .right-panel {
+        height: calc(100dvh - 49px);
+        display: none;
       }
-      .right-panel {
-        height: 620px;
+      .left-panel.mobile-active {
+        display: block;
+        padding: 24px 16px 48px;
+      }
+      .right-panel.mobile-active {
+        display: flex;
         border-left: none;
-        border-top: 1px solid var(--panel-border);
       }
-      .stats-strip {
-        grid-template-columns: repeat(2, 1fr);
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
       }
       .contact-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
 
+  <!-- Mobile View Switcher (<= 968px) -->
+  <nav class="mobile-tab-bar" aria-label="View switcher">
+    <button type="button" class="mobile-tab-btn active" id="tabDossierBtn" onclick="switchMobileTab('dossier')">
+      <i class="fas fa-file-lines"></i> Dossier
+    </button>
+    <button type="button" class="mobile-tab-btn" id="tabTerminalBtn" onclick="switchMobileTab('terminal')">
+      <i class="fas fa-terminal"></i> Terminal
+    </button>
+  </nav>
+
   <div class="portfolio-layout">
-    
-    <!-- LEFT PANEL: CURATED DOSSIER / RESUME DOCUMENT -->
-    <div class="left-panel" id="leftPanel">
+
+    <!-- LEFT PANEL: CLEAN EDITORIAL DOSSIER -->
+    <div class="left-panel mobile-active" id="leftPanel">
       <div class="left-panel__inner">
-        
+
         <!-- Header Profile -->
         <header class="profile-header" id="about">
           <div class="status-badge">
             <span class="status-dot"></span>
-            <span>AVAILABLE FOR GENERATIVE AI &amp; BACKEND ROLES</span>
+            <span>Open to Generative AI &amp; Backend roles</span>
           </div>
 
           <div class="profile-top">
-            <div class="avatar-wrapper">
-              <img src="https://avatars.githubusercontent.com/u/185084561?v=4" alt="Aleti Sai Preetham Reddy" class="avatar-img">
-            </div>
+            <img src="https://avatars.githubusercontent.com/u/185084561?v=4" alt="Aleti Sai Preetham Reddy" class="avatar-img">
             <div class="profile-title-group">
-              <h1>ALETI SAI PREETHAM REDDY</h1>
-              <div class="profile-role">Software Engineering Intern &amp; Generative AI Builder</div>
-              <div class="profile-location">
-                <i class="fas fa-location-dot"></i>
-                <span>Hyderabad, India • +91 9390887167</span>
+              <h1>Aleti Sai Preetham Reddy</h1>
+              <div class="profile-role">Software Engineering Intern at Armour AI</div>
+              <div class="profile-meta-line">
+                <span><i class="fas fa-location-dot"></i> Hyderabad, India</span>
+                <span>B.Tech AI &amp; ML (9.03 CGPA)</span>
+                <span>200+ LeetCode</span>
               </div>
             </div>
           </div>
 
-          <!-- Professional Summary (exact from user resume) -->
-          <div class="profile-bio">
-            Final-year B.Tech Computer Science (AI &amp; Machine Learning) student and Software Engineering Intern building agentic workflow platforms, Generative AI applications, Retrieval-Augmented Generation (RAG) pipelines, and backend REST APIs. Experienced across the SDLC: designing modules, debugging, documentation, and Agile collaboration using Git/GitHub, Docker, and CI/CD. Strong foundation in data structures, algorithms, and object-oriented design. Seeking a Generative AI / Software Engineer role building production-grade AI applications.
-          </div>
+          <p class="profile-bio">
+            Final-year B.Tech (AI &amp; ML) student and Software Engineering Intern building agentic workflow platforms, Retrieval-Augmented Generation (RAG) pipelines, and production REST APIs in Python, FastAPI, Swift, and Java.
+          </p>
 
           <!-- Action Buttons -->
           <div class="profile-actions">
@@ -1246,89 +1128,53 @@
             <a href="mailto:preethamaleti2005@gmail.com" class="btn-action">
               <i class="fas fa-envelope"></i> Email
             </a>
-            <button class="btn-action btn-action--terminal" onclick="runInteractiveCommand('cat resume.txt')">
+            <button type="button" class="btn-action btn-action--terminal" onclick="runInteractiveCommand('cat resume.txt')">
               <i class="fas fa-terminal"></i> View in Terminal
             </button>
           </div>
         </header>
 
-        <!-- Stats Strip -->
-        <div class="stats-strip">
-          <div class="stat-box">
-            <div class="stat-val highlight">9.03</div>
-            <div class="stat-label">B.Tech CGPA (NGIT)</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val highlight">200+</div>
-            <div class="stat-label">LeetCode Solved</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">May 2026</div>
-            <div class="stat-label">Intern @ Armour AI</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">Finalist</div>
-            <div class="stat-label">Technovate Hackathon</div>
-          </div>
-        </div>
-
         <!-- EXPERIENCE SECTION -->
         <section class="experience-section" id="experience">
-          <div class="section-heading">
-            <span>Professional Experience</span>
-            <span class="section-heading-badge">1 Role</span>
-          </div>
+          <h2 class="section-heading">Experience</h2>
 
-          <div class="experience-list">
-            <div class="timeline-item">
-              <div class="timeline-header">
-                <div class="timeline-title-row">
-                  <div class="timeline-role">Software Engineering Intern</div>
-                  <div class="timeline-period">May 2026 – Present</div>
-                </div>
-                <div class="timeline-company">Armour AI • Hyderabad, India</div>
-              </div>
+          <div class="experience-entry">
+            <div class="entry-header">
+              <div class="entry-title">Software Engineering Intern</div>
+              <div class="entry-period">May 2026 – Present</div>
+            </div>
+            <div class="entry-subtitle">Armour AI — Hyderabad, India</div>
 
-              <ul class="timeline-bullets">
-                <li class="timeline-bullet">
-                  Building an agentic workflow management platform that lets businesses configure workflows for lead management and banking/loan processing, with a dedicated application automatically generated around each workflow.
-                </li>
-                <li class="timeline-bullet">
-                  Developed backend services and REST APIs for workflow execution, node configuration, and orchestration logic, integrating LLMs with embedding-based retrieval and context injection to improve grounding and task accuracy.
-                </li>
-                <li class="timeline-bullet">
-                  Diagnosed and resolved workflow execution failures through root-cause analysis, improving pipeline reliability and output correctness.
-                </li>
-              </ul>
+            <ul class="clean-bullets">
+              <li class="clean-bullet">
+                Building an agentic workflow management platform enabling businesses to configure workflows for lead management and loan processing, generating a dedicated application around each workflow.
+              </li>
+              <li class="clean-bullet">
+                Developed backend services and REST APIs for workflow execution, node configuration, and orchestration, integrating LLMs with embedding-based retrieval and context injection.
+              </li>
+              <li class="clean-bullet">
+                Diagnosed and resolved workflow execution failures through root-cause analysis, improving pipeline reliability and output correctness.
+              </li>
+            </ul>
 
-              <div class="timeline-tags">
-                <span class="timeline-tag">Agentic AI</span>
-                <span class="timeline-tag">Workflow Orchestration</span>
-                <span class="timeline-tag">FastAPI</span>
-                <span class="timeline-tag">LLM Integration</span>
-                <span class="timeline-tag">Embedding Retrieval</span>
-                <span class="timeline-tag">REST APIs</span>
-                <span class="timeline-tag">Root-Cause Analysis</span>
-              </div>
+            <div class="inline-stack">
+              Agentic AI · Workflow Orchestration · FastAPI · LLM Integration · Embedding Retrieval · REST APIs
             </div>
           </div>
         </section>
 
-        <!-- PROJECTS SECTION (AI PROJECTS TOP!) -->
+        <!-- PROJECTS SECTION -->
         <section class="projects-section" id="projects">
-          <div class="section-heading">
-            <span>Technical Projects</span>
-            <span class="section-heading-badge">AI Projects Ranked First</span>
-          </div>
+          <h2 class="section-heading">Selected Work</h2>
 
           <div class="projects-grid">
-            
-            <!-- 1. Hybrid RAG System (AI / Featured) -->
-            <div class="project-card featured">
+
+            <!-- 1. Hybrid RAG System (Flagship) -->
+            <article class="project-card flagship featured">
               <div class="project-card__top">
-                <div class="project-badge-pill ai">Generative AI / RAG</div>
+                <span class="project-kind accent">Generative AI / RAG</span>
                 <div class="project-links">
-                  <a href="https://github.com/preethamaleti" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
+                  <a href="https://github.com/preethamaleti" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Profile" aria-label="Hybrid RAG System on GitHub">
                     <i class="fab fa-github"></i>
                   </a>
                 </div>
@@ -1336,10 +1182,10 @@
               <h3 class="project-title">Hybrid RAG System</h3>
               <ul class="project-bullets">
                 <li class="project-bullet">
-                  Built a production-style RAG service combining dense vector search (Qdrant) with BM25 keyword search, merged using Reciprocal Rank Fusion and refined by cross-encoder reranking to improve retrieval precision and deliver grounded LLM responses.
+                  Built a RAG service combining dense vector search (Qdrant) with BM25 keyword search, merged via Reciprocal Rank Fusion and refined by cross-encoder reranking for grounded LLM responses.
                 </li>
                 <li class="project-bullet">
-                  Implemented PDF ingestion with page-level chunking and metadata/source filtering; exposed ingest, ask, and streaming-ask FastAPI endpoints with real-time streamed responses via Ollama.
+                  Implemented PDF ingestion with page-level chunking and metadata filtering; exposed ingest, ask, and streaming-ask FastAPI endpoints via Ollama.
                 </li>
               </ul>
               <div class="project-stack">
@@ -1351,104 +1197,22 @@
                 <span class="stack-tag">Ollama</span>
                 <span class="stack-tag">Cross-Encoder</span>
               </div>
-              <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/hybrid-rag.md')">
-                <i class="fas fa-terminal"></i> <span>cat projects/hybrid-rag.md</span>
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/hybrid-rag.md')">
+                  <i class="fas fa-terminal"></i> <span>cat projects/hybrid-rag.md</span>
+                </button>
               </div>
-            </div>
+            </article>
 
-            <!-- 2. Scene Solver: AI-Powered Crime Scene Analysis -->
-            <div class="project-card">
+            <!-- 2. Synapse: Intelligent Clipboard for macOS (Flagship) -->
+            <article class="project-card flagship">
               <div class="project-card__top">
-                <div class="project-badge-pill ai">Computer Vision / Multimodal AI</div>
+                <span class="project-kind accent"><i class="fab fa-apple"></i> Native macOS App</span>
                 <div class="project-links">
-                  <a href="https://github.com/preethamaleti/CrimeSceneSolver" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h3 class="project-title">Scene Solver: AI-Powered Crime Scene Analysis</h3>
-              <ul class="project-bullets">
-                <li class="project-bullet">
-                  Architected a multimodal backend pipeline integrating BLIP and CLIP to automate scene classification, image captioning, and evidence extraction, with a structured report-generation module.
-                </li>
-              </ul>
-              <div class="project-stack">
-                <span class="stack-tag">Python</span>
-                <span class="stack-tag">BLIP</span>
-                <span class="stack-tag">CLIP</span>
-                <span class="stack-tag">Vision Transformers</span>
-                <span class="stack-tag">OpenCV</span>
-                <span class="stack-tag">PyTorch</span>
-              </div>
-              <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/scene-solver.md')">
-                <i class="fas fa-terminal"></i> <span>cat projects/scene-solver.md</span>
-              </div>
-            </div>
-
-            <!-- 3. Vision-to-Story Generator -->
-            <div class="project-card">
-              <div class="project-card__top">
-                <div class="project-badge-pill hackathon">Technovate Hackathon Finalist</div>
-                <div class="project-links">
-                  <a href="https://github.com/preethamaleti" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h3 class="project-title">Vision-to-Story Generator</h3>
-              <ul class="project-bullets">
-                <li class="project-bullet">
-                  Developed a multimodal pipeline combining BLIP image captioning with a lightweight LLM to generate coherent narrative stories from images.
-                </li>
-              </ul>
-              <div class="project-stack">
-                <span class="stack-tag">BLIP</span>
-                <span class="stack-tag">Lightweight LLM</span>
-                <span class="stack-tag">Multimodal AI</span>
-                <span class="stack-tag">Python</span>
-                <span class="stack-tag">HuggingFace</span>
-              </div>
-              <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/vision-to-story.md')">
-                <i class="fas fa-terminal"></i> <span>cat projects/vision-to-story.md</span>
-              </div>
-            </div>
-
-            <!-- 4. NuclearGPT: Domain-Specific Scientific LLM -->
-            <div class="project-card">
-              <div class="project-card__top">
-                <div class="project-badge-pill ai">Scientific NLP / Fine-Tuning</div>
-                <div class="project-links">
-                  <a href="https://github.com/preethamaleti/NucleiGPT" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h3 class="project-title">NuclearGPT: Domain-Specific Scientific LLM</h3>
-              <ul class="project-bullets">
-                <li class="project-bullet">
-                  Fine-tuned a transformer-based LLM on structured, preprocessed nuclear-domain datasets to improve domain-specific text generation quality.
-                </li>
-              </ul>
-              <div class="project-stack">
-                <span class="stack-tag">Transformer Models</span>
-                <span class="stack-tag">Scientific NLP</span>
-                <span class="stack-tag">PyTorch</span>
-                <span class="stack-tag">Domain Datasets</span>
-              </div>
-              <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/nucleargpt.md')">
-                <i class="fas fa-terminal"></i> <span>cat projects/nucleargpt.md</span>
-              </div>
-            </div>
-
-            <!-- 5. Synapse: Intelligent Clipboard for macOS -->
-            <div class="project-card">
-              <div class="project-card__top">
-                <div class="project-badge-pill featured-tag"><i class="fab fa-apple"></i> Native macOS App</div>
-                <div class="project-links">
-                  <a href="https://synapse-thememory.vercel.app/#" target="_blank" rel="noopener" class="project-link-icon" title="Live Site &amp; Simulator">
+                  <a href="https://synapse-thememory.vercel.app/#" target="_blank" rel="noopener" class="project-link-icon" title="Live Site &amp; Simulator" aria-label="Synapse Live Site">
                     <i class="fas fa-external-link-alt"></i>
                   </a>
-                  <a href="https://github.com/preethamaleti/synapse-thememory" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
+                  <a href="https://github.com/preethamaleti/synapse-thememory" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="Synapse GitHub Repository">
                     <i class="fab fa-github"></i>
                   </a>
                 </div>
@@ -1456,42 +1220,42 @@
               <h3 class="project-title">Synapse: Intelligent Clipboard for macOS</h3>
               <ul class="project-bullets">
                 <li class="project-bullet">
-                  Engineered an ultra-fast, native macOS clipboard manager in Swift and AppKit with sub-millisecond (&lt; 1ms) SQLite FTS5 search across 10,000+ clips, 0.0% idle CPU overhead, and a lean 20MB memory footprint.
+                  Engineered a native macOS clipboard manager in Swift and AppKit with sub-millisecond (&lt; 1ms) SQLite FTS5 search across 10,000+ clips, 0.0% idle CPU overhead, and a 20MB memory footprint.
                 </li>
                 <li class="project-bullet">
-                  Integrated Apple Vision framework for private, 100% on-device OCR text extraction from screenshots, paired with automated syntax intelligence across 6+ programming languages and credential masking.
+                  Integrated Apple Vision for 100% on-device OCR text extraction from screenshots, paired with syntax detection across 6+ languages, URL tracker stripping, and automatic credential masking.
                 </li>
                 <li class="project-bullet">
-                  Implemented single-click auto-paste via macOS Accessibility keystroke synthesis, tactile hold-⌘V activation, and one-click URL tracking parameter stripping.
+                  Implemented single-click auto-paste via macOS Accessibility keystroke synthesis and tactile hold-⌘V activation.
                 </li>
               </ul>
               <div class="project-stack">
-                <span class="stack-tag"><i class="fab fa-apple"></i> Swift</span>
+                <span class="stack-tag">Swift</span>
                 <span class="stack-tag">SwiftUI</span>
                 <span class="stack-tag">AppKit</span>
                 <span class="stack-tag">SQLite (WAL / FTS5)</span>
                 <span class="stack-tag">Apple Vision OCR</span>
                 <span class="stack-tag">Accessibility APIs</span>
               </div>
-              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px;">
-                <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/synapse.md')">
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/synapse.md')">
                   <i class="fas fa-terminal"></i> <span>cat projects/synapse.md</span>
-                </div>
-                <div class="project-cli-trigger" onclick="window.open('https://synapse-thememory.vercel.app/#', '_blank')">
-                  <i class="fas fa-arrow-up-right-from-square"></i> <span>Visit synapse-thememory.vercel.app</span>
-                </div>
+                </button>
+                <a href="https://synapse-thememory.vercel.app/#" target="_blank" rel="noopener" class="project-cli-trigger">
+                  <i class="fas fa-arrow-up-right-from-square"></i> <span>synapse-thememory.vercel.app</span>
+                </a>
               </div>
-            </div>
+            </article>
 
-            <!-- 6. LanShare: Offline LAN File Sharing Platform -->
-            <div class="project-card">
+            <!-- 3. LanShare: Offline LAN File Sharing Platform (Flagship) -->
+            <article class="project-card flagship">
               <div class="project-card__top">
-                <div class="project-badge-pill">High-Performance Networking</div>
+                <span class="project-kind">High-Performance Networking</span>
                 <div class="project-links">
-                  <a href="https://hub.docker.com/r/preethamaleti/lanshare" target="_blank" rel="noopener" class="project-link-icon" title="View on Docker Hub">
+                  <a href="https://hub.docker.com/r/preethamaleti/lanshare" target="_blank" rel="noopener" class="project-link-icon" title="View on Docker Hub" aria-label="LanShare on Docker Hub">
                     <i class="fab fa-docker" style="color: #0db7ed;"></i>
                   </a>
-                  <a href="https://github.com/preethamaleti/LanShare" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
+                  <a href="https://github.com/preethamaleti/LanShare" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="LanShare GitHub Repository">
                     <i class="fab fa-github"></i>
                   </a>
                 </div>
@@ -1502,381 +1266,371 @@
                   Built a full-stack offline file-sharing app with real-time messaging, host-controlled authentication, and an admin dashboard.
                 </li>
                 <li class="project-bullet">
-                  Implemented secure chunked file transfer with integrity verification; achieved 128+ MB/s transfer speed, 0 ms message latency, and 100% connection success.
+                  Implemented chunked file transfer with integrity verification, achieving 128+ MB/s transfer speed and 0 ms message latency.
                 </li>
               </ul>
 
-              <!-- Docker Pull One-Click Copy -->
-              <div class="docker-snippet" onclick="copyToClipboard('docker pull preethamaleti/lanshare:latest', 'Copied: docker pull preethamaleti/lanshare:latest')" title="Click to copy docker command">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <i class="fab fa-docker" style="color: #0db7ed; font-size: 13px;"></i>
+              <button type="button" class="docker-snippet" onclick="copyToClipboard('docker pull preethamaleti/lanshare:latest', 'Copied: docker pull preethamaleti/lanshare:latest')" title="Copy docker pull command">
+                <span style="display: inline-flex; align-items: center; gap: 8px; overflow: hidden;">
+                  <i class="fab fa-docker" style="color: #0db7ed;"></i>
                   <code>docker pull preethamaleti/lanshare:latest</code>
-                </div>
-                <span class="copy-hint"><i class="fas fa-copy"></i> copy</span>
-              </div>
+                </span>
+                <span class="copy-hint"><i class="fas fa-copy"></i> Copy</span>
+              </button>
 
               <div class="project-stack">
-                <span class="stack-tag"><i class="fab fa-docker" style="color: #0db7ed;"></i> Docker</span>
+                <span class="stack-tag">Docker</span>
                 <span class="stack-tag">React.js</span>
                 <span class="stack-tag">Node.js</span>
                 <span class="stack-tag">Express.js</span>
                 <span class="stack-tag">SQLite</span>
                 <span class="stack-tag">Socket.IO</span>
               </div>
-              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px;">
-                <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/lanshare.md')">
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/lanshare.md')">
                   <i class="fas fa-terminal"></i> <span>cat projects/lanshare.md</span>
-                </div>
-                <div class="project-cli-trigger" onclick="runInteractiveCommand('docker pull preethamaleti/lanshare:latest')">
-                  <i class="fab fa-docker" style="color: #0db7ed;"></i> <span>docker pull</span>
-                </div>
+                </button>
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('docker pull preethamaleti/lanshare:latest')">
+                  <i class="fab fa-docker" style="color: #0db7ed;"></i> <span>Simulate pull</span>
+                </button>
               </div>
-            </div>
+            </article>
 
-            <!-- 7. FINCTRL AI (finance-controller) -->
-            <div class="project-card">
+            <!-- 4. Scene Solver (2-col) -->
+            <article class="project-card">
               <div class="project-card__top">
-                <div class="project-badge-pill">Financial Analytics</div>
+                <span class="project-kind accent">Computer Vision</span>
                 <div class="project-links">
-                  <a href="https://github.com/preethamaleti/finance-controller" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository">
+                  <a href="https://github.com/preethamaleti/CrimeSceneSolver" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="Scene Solver GitHub Repository">
                     <i class="fab fa-github"></i>
                   </a>
                 </div>
               </div>
-              <h3 class="project-title">FINCTRL AI: Intelligent Finance Controller</h3>
+              <h3 class="project-title">Scene Solver: Crime Scene Analysis</h3>
               <ul class="project-bullets">
                 <li class="project-bullet">
-                  Personal finance dashboard with automated expense categorization, spending anomaly alerts, and interactive budget analytics.
+                  Multimodal pipeline integrating BLIP and CLIP for scene classification, captioning, evidence extraction, and automated forensic report synthesis.
                 </li>
               </ul>
               <div class="project-stack">
+                <span class="stack-tag">Python</span>
+                <span class="stack-tag">BLIP</span>
+                <span class="stack-tag">CLIP</span>
+                <span class="stack-tag">PyTorch</span>
+              </div>
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/scene-solver.md')">
+                  <i class="fas fa-terminal"></i> <span>cat projects/scene-solver.md</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 5. Vision-to-Story Generator (2-col) -->
+            <article class="project-card">
+              <div class="project-card__top">
+                <span class="project-kind highlight">Technovate Finalist</span>
+                <div class="project-links">
+                  <a href="https://github.com/preethamaleti" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Profile" aria-label="Vision-to-Story on GitHub">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">Vision-to-Story Generator</h3>
+              <ul class="project-bullets">
+                <li class="project-bullet">
+                  Combined BLIP image captioning with a lightweight LLM to generate coherent narrative stories from scene images in real time.
+                </li>
+              </ul>
+              <div class="project-stack">
+                <span class="stack-tag">BLIP</span>
+                <span class="stack-tag">LLM</span>
+                <span class="stack-tag">Python</span>
+                <span class="stack-tag">HuggingFace</span>
+              </div>
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/vision-to-story.md')">
+                  <i class="fas fa-terminal"></i> <span>cat projects/vision-to-story.md</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 6. NuclearGPT (2-col) -->
+            <article class="project-card">
+              <div class="project-card__top">
+                <span class="project-kind accent">Scientific NLP</span>
+                <div class="project-links">
+                  <a href="https://github.com/preethamaleti/NucleiGPT" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="NucleiGPT GitHub Repository">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">NuclearGPT: Domain Scientific LLM</h3>
+              <ul class="project-bullets">
+                <li class="project-bullet">
+                  Fine-tuned Qwen2.5-3B with CPT and GRPO reinforcement learning on nuclear-domain datasets, paired with a FAISS RAG pipeline.
+                </li>
+              </ul>
+              <div class="project-stack">
+                <span class="stack-tag">Transformers</span>
+                <span class="stack-tag">PyTorch</span>
+                <span class="stack-tag">FAISS</span>
+                <span class="stack-tag">FastAPI</span>
+              </div>
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/nucleargpt.md')">
+                  <i class="fas fa-terminal"></i> <span>cat projects/nucleargpt.md</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 7. FINCTRL AI (2-col) -->
+            <article class="project-card">
+              <div class="project-card__top">
+                <span class="project-kind">Financial Analytics</span>
+                <div class="project-links">
+                  <a href="https://github.com/preethamaleti/finance-controller" target="_blank" rel="noopener" class="project-link-icon" title="View GitHub Repository" aria-label="FINCTRL AI GitHub Repository">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">FINCTRL AI: Finance Controller</h3>
+              <ul class="project-bullets">
+                <li class="project-bullet">
+                  Multi-gateway ledger reconciliation, automated expense categorization, cash forecasting, and spending anomaly alerts.
+                </li>
+              </ul>
+              <div class="project-stack">
+                <span class="stack-tag">FastAPI</span>
                 <span class="stack-tag">React.js</span>
                 <span class="stack-tag">Node.js</span>
-                <span class="stack-tag">Express.js</span>
                 <span class="stack-tag">SQLite</span>
               </div>
-              <div class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/finctrl.md')">
-                <i class="fas fa-terminal"></i> <span>cat projects/finctrl.md</span>
+              <div class="project-actions-row">
+                <button type="button" class="project-cli-trigger" onclick="runInteractiveCommand('cat projects/finctrl.md')">
+                  <i class="fas fa-terminal"></i> <span>cat projects/finctrl.md</span>
+                </button>
               </div>
-            </div>
+            </article>
 
           </div>
         </section>
 
-        <!-- TECHNICAL SKILLS (EXACT RESUME CATEGORIES) -->
+        <!-- TECHNICAL SKILLS -->
         <section class="skills-section" id="skills">
-          <div class="section-heading">
-            <span>Technical Skills</span>
-            <span class="section-heading-badge">Exact Categories</span>
-          </div>
+          <h2 class="section-heading">Skills</h2>
 
-          <div class="skills-grid">
-            
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-microchip"></i> Generative AI / RAG</div>
-              <div class="skill-pills">
-                <span class="skill-pill">RAG Pipelines</span>
-                <span class="skill-pill">Agentic AI</span>
-                <span class="skill-pill">LLM Integration</span>
-                <span class="skill-pill">Workflow Orchestration</span>
-                <span class="skill-pill">Prompt Engineering</span>
-                <span class="skill-pill">Vector Databases (Qdrant)</span>
-                <span class="skill-pill">Embeddings</span>
-                <span class="skill-pill">Hybrid Search (Dense + BM25)</span>
-                <span class="skill-pill">Reciprocal Rank Fusion</span>
-                <span class="skill-pill">CrossEncoder Reranking</span>
-                <span class="skill-pill">Ollama</span>
-              </div>
+          <div class="skills-table">
+            <div class="skill-row">
+              <div class="skill-row__label">Generative AI &amp; RAG</div>
+              <div class="skill-row__values">RAG Pipelines, Agentic AI, LLM Integration, Workflow Orchestration, Prompt Engineering, Qdrant, Embeddings, Hybrid Search (Dense + BM25), Reciprocal Rank Fusion, Cross-Encoder Reranking, Ollama</div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-brain"></i> AI / ML</div>
-              <div class="skill-pills">
-                <span class="skill-pill">PyTorch</span>
-                <span class="skill-pill">TensorFlow</span>
-                <span class="skill-pill">Keras</span>
-                <span class="skill-pill">Sentence-Transformers</span>
-                <span class="skill-pill">OpenCV</span>
-                <span class="skill-pill">BLIP</span>
-                <span class="skill-pill">CLIP</span>
-                <span class="skill-pill">Computer Vision</span>
-                <span class="skill-pill">NLP</span>
-                <span class="skill-pill">Multimodal AI</span>
-                <span class="skill-pill">Deep Learning</span>
-              </div>
+            <div class="skill-row">
+              <div class="skill-row__label">AI &amp; ML</div>
+              <div class="skill-row__values">PyTorch, TensorFlow, Keras, Sentence-Transformers, OpenCV, BLIP, CLIP, Computer Vision, NLP, Multimodal AI, Deep Learning</div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-code"></i> Languages</div>
-              <div class="skill-pills">
-                <span class="skill-pill">Python</span>
-                <span class="skill-pill">Swift</span>
-                <span class="skill-pill">Java</span>
-                <span class="skill-pill">C</span>
-                <span class="skill-pill">JavaScript</span>
-              </div>
+            <div class="skill-row">
+              <div class="skill-row__label">Languages</div>
+              <div class="skill-row__values">Python, Swift, Java, C, JavaScript</div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-server"></i> Backend &amp; APIs</div>
-              <div class="skill-pills">
-                <span class="skill-pill">FastAPI</span>
-                <span class="skill-pill">Flask</span>
-                <span class="skill-pill">Node.js</span>
-                <span class="skill-pill">Express.js</span>
-                <span class="skill-pill">Spring Boot</span>
-                <span class="skill-pill">REST APIs</span>
-                <span class="skill-pill">Microservices</span>
-              </div>
+            <div class="skill-row">
+              <div class="skill-row__label">Backend &amp; APIs</div>
+              <div class="skill-row__values">FastAPI, Flask, Node.js, Express.js, Spring Boot, REST APIs, Microservices</div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-database"></i> Frontend &amp; Databases</div>
-              <div class="skill-pills">
-                <span class="skill-pill">React.js</span>
-                <span class="skill-pill">Socket.IO</span>
-                <span class="skill-pill">MongoDB</span>
-                <span class="skill-pill">SQLite</span>
-              </div>
+            <div class="skill-row">
+              <div class="skill-row__label">Frontend &amp; Data</div>
+              <div class="skill-row__values">React.js, SwiftUI, AppKit, Socket.IO, MongoDB, SQLite</div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-gears"></i> DevOps &amp; Tools</div>
-              <div class="skill-pills">
-                <span class="skill-pill">Git</span>
-                <span class="skill-pill">GitHub</span>
-                <span class="skill-pill">Docker</span>
-                <span class="skill-pill">CI/CD</span>
-                <span class="skill-pill">Agile/SDLC</span>
-                <span class="skill-pill">Technical Documentation</span>
-                <span class="skill-pill">Code Reviews</span>
-                <span class="skill-pill">Root-Cause Analysis</span>
-              </div>
+            <div class="skill-row">
+              <div class="skill-row__label">DevOps &amp; Practices</div>
+              <div class="skill-row__values">Git, GitHub, Docker, CI/CD, Agile/SDLC, Technical Documentation, Code Reviews, Root-Cause Analysis</div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-category-title"><i class="fas fa-cubes"></i> Core CS</div>
-              <div class="skill-pills">
-                <span class="skill-pill">Data Structures &amp; Algorithms</span>
-                <span class="skill-pill">Object-Oriented Programming</span>
-                <span class="skill-pill">DBMS</span>
-                <span class="skill-pill">Operating Systems</span>
-              </div>
+            <div class="skill-row">
+              <div class="skill-row__label">Core CS</div>
+              <div class="skill-row__values">Data Structures &amp; Algorithms, Object-Oriented Programming, DBMS, Operating Systems</div>
             </div>
-
           </div>
         </section>
 
-        <!-- EDUCATION (EXACT DETAILS) -->
+        <!-- EDUCATION -->
         <section class="education-section" id="education">
-          <div class="section-heading">
-            <span>Education</span>
-            <span class="section-heading-badge">Academic Track</span>
-          </div>
+          <h2 class="section-heading">Education</h2>
 
-          <div class="card-list">
-            <!-- College -->
-            <div class="info-card">
-              <div class="info-card-header">
-                <div class="info-card-title">Neil Gogte Institute of Technology, Hyderabad</div>
-                <div class="info-card-period">2023 – 2027</div>
+          <div class="entry-list">
+            <div class="entry-row">
+              <div class="entry-header">
+                <div class="entry-title">Neil Gogte Institute of Technology, Hyderabad</div>
+                <div class="entry-period">2023 – 2027</div>
               </div>
-              <div class="info-card-sub">Bachelor of Technology, Artificial Intelligence and Machine Learning</div>
-              <div class="info-card-meta">
+              <div class="entry-row__sub">B.Tech in Artificial Intelligence &amp; Machine Learning</div>
+              <div class="entry-row__meta">
+                <span class="highlight-val">CGPA: 9.03 / 10.0</span>
                 <span>Hyderabad, India</span>
-                <span>•</span>
-                <span class="highlight-pill">CGPA: 9.03 / 10.0</span>
               </div>
             </div>
 
-            <!-- Intermediate -->
-            <div class="info-card">
-              <div class="info-card-header">
-                <div class="info-card-title">Narayana Junior College</div>
-                <div class="info-card-period">2021 – 2023</div>
+            <div class="entry-row">
+              <div class="entry-header">
+                <div class="entry-title">Narayana Junior College</div>
+                <div class="entry-period">2021 – 2023</div>
               </div>
-              <div class="info-card-sub">Intermediate (TSBIE - MPC)</div>
-              <div class="info-card-meta">
+              <div class="entry-row__sub">Intermediate (TSBIE – MPC)</div>
+              <div class="entry-row__meta">
+                <span class="highlight-val">Score: 97.1%</span>
                 <span>Hyderabad, India</span>
-                <span>•</span>
-                <span class="highlight-pill">Score: 97.1%</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ACHIEVEMENTS & CERTIFICATIONS (EXACT DETAILS) -->
+        <!-- HONORS & CERTIFICATIONS -->
         <section class="achievements-section" id="achievements">
-          <div class="section-heading">
-            <span>Achievements &amp; Certifications</span>
-            <span class="section-heading-badge">Verified Honors</span>
-          </div>
+          <h2 class="section-heading">Honors &amp; Certifications</h2>
 
-          <div class="card-list">
-            
-            <div class="info-card">
-              <div class="info-card-header">
-                <div class="info-card-title">Finalist, Technovate Hackathon</div>
+          <div class="entry-list">
+            <div class="entry-row">
+              <div class="entry-header">
+                <div class="entry-title">Finalist, Technovate Hackathon</div>
+                <div class="entry-period">Multimodal AI</div>
               </div>
-              <div class="info-card-sub">Vision-to-Story Generator (Multimodal AI)</div>
-              <div class="info-card-meta">
-                <span>Engineered a multimodal pipeline pairing BLIP image captioning with a lightweight LLM to synthesize narrative stories.</span>
-              </div>
+              <div class="entry-row__sub">Vision-to-Story Generator pairing BLIP image captioning with a lightweight LLM to synthesize narrative stories.</div>
             </div>
 
-            <div class="info-card">
-              <div class="info-card-header">
-                <div class="info-card-title">Solved 200+ Problems on LeetCode</div>
-                <div class="info-card-period"><a href="https://leetcode.com/u/y9QOkam4dO/" target="_blank" rel="noopener" style="color: var(--terminal-cyan); text-decoration: none;">Profile ↗</a></div>
+            <div class="entry-row">
+              <div class="entry-header">
+                <div class="entry-title">200+ Problems Solved on LeetCode</div>
+                <a href="https://leetcode.com/u/y9QOkam4dO/" target="_blank" rel="noopener" class="inline-link">Profile ↗</a>
               </div>
-              <div class="info-card-sub">Demonstrating strong data structures and algorithms proficiency</div>
-              <div class="info-card-meta">
-                <span>Graphs, Dynamic Programming, Trees, Binary Search, and Two Pointers.</span>
-              </div>
+              <div class="entry-row__sub">Graphs, Dynamic Programming, Trees, Binary Search, and Two Pointers.</div>
             </div>
 
-            <div class="info-card">
-              <div class="info-card-header">
-                <div class="info-card-title">Professional Certifications</div>
-                <div class="info-card-period">Verified</div>
+            <div class="entry-row">
+              <div class="entry-header">
+                <div class="entry-title">Certifications</div>
               </div>
-              <ul class="timeline-bullets" style="margin-top: 6px;">
-                <li class="timeline-bullet"><strong>NPTEL Machine Learning</strong></li>
-                <li class="timeline-bullet"><strong>NPTEL Programming, Data Structures and Algorithms using Python</strong></li>
-                <li class="timeline-bullet"><strong>Advanced Learning Algorithms</strong> — DeepLearning.AI</li>
+              <ul class="clean-bullets" style="margin-top: 4px;">
+                <li class="clean-bullet">NPTEL Machine Learning</li>
+                <li class="clean-bullet">NPTEL Programming, Data Structures and Algorithms using Python</li>
+                <li class="clean-bullet">Advanced Learning Algorithms — DeepLearning.AI</li>
               </ul>
             </div>
-
           </div>
         </section>
 
         <!-- CONTACT SECTION -->
         <section class="contact-section" id="contact">
-          <div class="section-heading">
-            <span>Connect &amp; Contact</span>
-            <span class="section-heading-badge">Available for Work</span>
-          </div>
+          <h2 class="section-heading">Contact</h2>
 
           <div class="contact-grid">
-            
-            <!-- Email -->
-            <div class="contact-item" onclick="copyToClipboard('preethamaleti2005@gmail.com', 'Email copied to clipboard!')">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                <div class="contact-info">
+            <button type="button" class="contact-item" onclick="copyToClipboard('preethamaleti2005@gmail.com', 'Email copied to clipboard!')">
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+                <span class="contact-info">
                   <span class="contact-label">Email</span>
                   <span class="contact-val">preethamaleti2005@gmail.com</span>
-                </div>
-              </div>
-              <button class="copy-btn" title="Copy Email"><i class="fas fa-copy"></i></button>
-            </div>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-copy"></i></span>
+            </button>
 
-            <!-- Phone -->
-            <div class="contact-item" onclick="copyToClipboard('+91 9390887167', 'Phone number copied!')">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                <div class="contact-info">
+            <button type="button" class="contact-item" onclick="copyToClipboard('+91 9390887167', 'Phone number copied!')">
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fas fa-phone"></i></span>
+                <span class="contact-info">
                   <span class="contact-label">Phone</span>
                   <span class="contact-val">+91 9390887167</span>
-                </div>
-              </div>
-              <button class="copy-btn" title="Copy Phone"><i class="fas fa-copy"></i></button>
-            </div>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-copy"></i></span>
+            </button>
 
-            <!-- LinkedIn -->
             <a href="https://www.linkedin.com/in/preetham-aleti/" target="_blank" rel="noopener" class="contact-item">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fab fa-linkedin" style="color: #0a66c2;"></i></div>
-                <div class="contact-info">
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fab fa-linkedin" style="color: #0a66c2;"></i></span>
+                <span class="contact-info">
                   <span class="contact-label">LinkedIn</span>
                   <span class="contact-val">linkedin.com/in/preetham-aleti</span>
-                </div>
-              </div>
-              <i class="fas fa-external-link-alt" style="font-size: 11px; color: var(--text3);"></i>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
             </a>
 
-            <!-- LeetCode -->
             <a href="https://leetcode.com/u/y9QOkam4dO/" target="_blank" rel="noopener" class="contact-item">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fas fa-code" style="color: #ffa116;"></i></div>
-                <div class="contact-info">
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fas fa-code" style="color: #ffa116;"></i></span>
+                <span class="contact-info">
                   <span class="contact-label">LeetCode</span>
                   <span class="contact-val">leetcode.com/u/y9QOkam4dO</span>
-                </div>
-              </div>
-              <i class="fas fa-external-link-alt" style="font-size: 11px; color: var(--text3);"></i>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
             </a>
 
-            <!-- GitHub -->
             <a href="https://github.com/preethamaleti" target="_blank" rel="noopener" class="contact-item">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fab fa-github"></i></div>
-                <div class="contact-info">
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fab fa-github"></i></span>
+                <span class="contact-info">
                   <span class="contact-label">GitHub</span>
                   <span class="contact-val">github.com/preethamaleti</span>
-                </div>
-              </div>
-              <i class="fas fa-external-link-alt" style="font-size: 11px; color: var(--text3);"></i>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
             </a>
 
-            <!-- Portfolio Live -->
             <a href="https://preethamaleti.github.io/" target="_blank" rel="noopener" class="contact-item">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fas fa-globe" style="color: #38bdf8;"></i></div>
-                <div class="contact-info">
-                  <span class="contact-label">Portfolio Site</span>
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fas fa-globe"></i></span>
+                <span class="contact-info">
+                  <span class="contact-label">Portfolio</span>
                   <span class="contact-val">preethamaleti.github.io</span>
-                </div>
-              </div>
-              <i class="fas fa-external-link-alt" style="font-size: 11px; color: var(--text3);"></i>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
             </a>
 
-            <!-- Synapse macOS -->
             <a href="https://synapse-thememory.vercel.app/#" target="_blank" rel="noopener" class="contact-item">
-              <div class="contact-item-left">
-                <div class="contact-icon"><i class="fab fa-apple" style="color: #a78bfa;"></i></div>
-                <div class="contact-info">
+              <span class="contact-item-left">
+                <span class="contact-icon"><i class="fab fa-apple" style="color: #a78bfa;"></i></span>
+                <span class="contact-info">
                   <span class="contact-label">Synapse macOS</span>
                   <span class="contact-val">synapse-thememory.vercel.app</span>
-                </div>
-              </div>
-              <i class="fas fa-external-link-alt" style="font-size: 11px; color: var(--text3);"></i>
+                </span>
+              </span>
+              <span class="contact-trailing"><i class="fas fa-external-link-alt"></i></span>
             </a>
-
           </div>
         </section>
 
         <!-- Footer -->
-        <footer style="padding-top: var(--space-xl); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--text3); flex-wrap: wrap; gap: 8px;">
-          <div>© 2026 ALETI SAI PREETHAM REDDY • ALL RIGHTS RESERVED</div>
-          <div>BUILT WITH LINUX TERMINAL THEME • NGIT 2027</div>
+        <footer class="dossier-footer">
+          <span>© 2026 Aleti Sai Preetham Reddy</span>
+          <span>Hyderabad, India</span>
         </footer>
 
       </div>
     </div>
 
     <!-- RIGHT PANEL: INTERACTIVE LINUX TERMINAL -->
-    <div class="right-panel">
-      
-      <!-- CRT scanline effect -->
+    <div class="right-panel" id="rightPanel">
+
+      <!-- Subtle CRT scanline effect -->
       <div class="terminal-scanlines"></div>
 
       <!-- Terminal Top Bar -->
       <div class="terminal-header">
         <div class="window-controls">
-          <span class="control-dot close" onclick="clearTerminalBuffer()" title="Clear Buffer"></span>
-          <span class="control-dot minimize" onclick="toggleCRT()" title="Toggle Scanline FX"></span>
-          <span class="control-dot maximize" onclick="cycleTerminalTheme()" title="Cycle Terminal Color"></span>
+          <button type="button" class="control-dot close" onclick="clearTerminalBuffer()" title="Clear Buffer" aria-label="Clear terminal buffer"></button>
+          <button type="button" class="control-dot minimize" onclick="toggleCRT()" title="Toggle Scanline FX" aria-label="Toggle scanlines"></button>
+          <button type="button" class="control-dot maximize" onclick="cycleTerminalTheme()" title="Cycle Terminal Color" aria-label="Cycle terminal accent color"></button>
         </div>
         <div class="terminal-title">
           <i class="fas fa-terminal"></i>
           <span>guest@preetham-aleti: ~ (bash)</span>
         </div>
         <div class="terminal-actions">
-          <button class="term-tool-btn" onclick="cycleTerminalTheme()" title="Switch theme accent">
+          <button type="button" class="term-tool-btn" onclick="cycleTerminalTheme()" title="Switch theme accent">
             <i class="fas fa-palette"></i> <span>Theme</span>
           </button>
-          <button class="term-tool-btn" onclick="clearTerminalBuffer()" title="Clear terminal">
+          <button type="button" class="term-tool-btn" onclick="clearTerminalBuffer()" title="Clear terminal">
             <i class="fas fa-trash-alt"></i> <span>Clear</span>
           </button>
         </div>
@@ -1884,16 +1638,16 @@
 
       <!-- Quick Command Bar -->
       <div class="terminal-quick-bar">
-        <span class="cmd-pill" onclick="runInteractiveCommand('help')">help</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('neofetch')">neofetch</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('projects')">projects</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('skills')">skills</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('experience')">experience</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('education')">education</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('achievements')">achievements</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('cat resume.txt')">cat resume.txt</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('sudo hire-me')">sudo hire-me</span>
-        <span class="cmd-pill" onclick="runInteractiveCommand('clear')">clear</span>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('help')">help</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('neofetch')">neofetch</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('projects')">projects</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('skills')">skills</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('experience')">experience</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('education')">education</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('achievements')">achievements</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('cat resume.txt')">cat resume.txt</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('sudo hire-me')">sudo hire-me</button>
+        <button type="button" class="cmd-pill" onclick="runInteractiveCommand('clear')">clear</button>
       </div>
 
       <!-- Terminal Scrollback Output -->
@@ -1904,15 +1658,16 @@
       <!-- Terminal Input Row -->
       <div class="terminal-input-row" onclick="focusTerminalInput()">
         <div class="term-input-prompt">
-          <span class="term-prompt-user">preetham</span><span style="color: #71717a;">@</span><span class="term-prompt-user">ngit</span><span style="color: #71717a;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span>
+          <span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">ngit</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span>
         </div>
-        <input 
-          type="text" 
-          id="terminalInput" 
-          class="terminal-input" 
-          autocomplete="off" 
-          spellcheck="false" 
-          placeholder="type 'help', 'neofetch', or 'projects'..." 
+        <input
+          type="text"
+          id="terminalInput"
+          class="terminal-input"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Terminal command input"
+          placeholder="type 'help', 'neofetch', or 'projects'..."
           autofocus
         />
       </div>
@@ -1922,7 +1677,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast-popup">
+  <div id="toast" class="toast-popup" role="status" aria-live="polite">
     <i class="fas fa-check-circle" style="color: var(--terminal-green);"></i>
     <span id="toastMsg">Copied!</span>
   </div>
@@ -1931,13 +1686,27 @@
     const terminalBody = document.getElementById('terminalBody');
     const terminalInput = document.getElementById('terminalInput');
     const leftPanel = document.getElementById('leftPanel');
+    const rightPanel = document.getElementById('rightPanel');
+    const tabDossierBtn = document.getElementById('tabDossierBtn');
+    const tabTerminalBtn = document.getElementById('tabTerminalBtn');
+
+    function switchMobileTab(tab) {
+      const isTerminal = tab === 'terminal';
+      leftPanel.classList.toggle('mobile-active', !isTerminal);
+      rightPanel.classList.toggle('mobile-active', isTerminal);
+      tabDossierBtn.classList.toggle('active', !isTerminal);
+      tabTerminalBtn.classList.toggle('active', isTerminal);
+      if (isTerminal) {
+        terminalInput.focus();
+      }
+    }
 
     // Command History & Autocomplete State
     let commandHistory = [];
     let historyIndex = -1;
 
     // Terminal Themes
-    const terminalThemes = ['#86efac', '#7dd3fc', '#fde047', '#c084fc', '#fdba74', '#fca5a5'];
+    const terminalThemes = ['#38bdf8', '#34d399', '#fbbf24', '#a78bfa', '#f87171'];
     let themeIdx = 0;
 
     function cycleTerminalTheme() {
@@ -1945,7 +1714,7 @@
       const newColor = terminalThemes[themeIdx];
       document.documentElement.style.setProperty('--terminal-prompt', newColor);
       appendLines([
-        { text: `[SYSTEM] Switched terminal theme accent to ${newColor}`, type: 'success' },
+        { text: `[SYSTEM] Switched terminal prompt accent to ${newColor}`, type: 'success' },
         { text: '', type: 'empty' }
       ]);
     }
@@ -2543,21 +2312,28 @@
 
     // Append formatted lines to terminal
     function appendLines(lines) {
+      const urlRegex = /(https?:\/\/[^\s\)]+)/g;
       lines.forEach(item => {
         const lineEl = document.createElement('div');
         lineEl.className = `term-line ${item.type || 'output'}`;
-        
-        // Check for links
-        const urlMatch = item.text.match(/(https?:\/\/[^\s\)]+)/);
-        if (urlMatch) {
-          const url = urlMatch[1];
-          const prefix = item.text.substring(0, urlMatch.index);
-          const suffix = item.text.substring(urlMatch.index + url.length);
-          lineEl.innerHTML = escapeHtml(prefix) + `<a href="${url}" target="_blank" rel="noopener">${url}</a>` + escapeHtml(suffix);
+
+        if (urlRegex.test(item.text)) {
+          urlRegex.lastIndex = 0;
+          let html = '';
+          let lastIdx = 0;
+          let match;
+          while ((match = urlRegex.exec(item.text)) !== null) {
+            html += escapeHtml(item.text.slice(lastIdx, match.index));
+            const safeUrl = escapeHtml(match[1]);
+            html += `<a href="${safeUrl}" target="_blank" rel="noopener">${safeUrl}</a>`;
+            lastIdx = match.index + match[1].length;
+          }
+          html += escapeHtml(item.text.slice(lastIdx));
+          lineEl.innerHTML = html;
         } else {
           lineEl.textContent = item.text;
         }
-        
+
         terminalBody.appendChild(lineEl);
       });
       terminalBody.scrollTop = terminalBody.scrollHeight;
@@ -2581,7 +2357,7 @@
       // Echo command line
       const echoDiv = document.createElement('div');
       echoDiv.className = 'term-line prompt-line';
-      echoDiv.innerHTML = `<span class="term-prompt-user">preetham</span><span style="color: #71717a;">@</span><span class="term-prompt-user">ngit</span><span style="color: #71717a;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span> <span class="term-cmd-text">${escapeHtml(trimmed)}</span>`;
+      echoDiv.innerHTML = `<span class="term-prompt-user">preetham</span><span style="color: #8e96a4;">@</span><span class="term-prompt-user">ngit</span><span style="color: #8e96a4;">:</span><span class="term-prompt-path">~</span><span class="term-prompt-symbol">$</span> <span class="term-cmd-text">${escapeHtml(trimmed)}</span>`;
       terminalBody.appendChild(echoDiv);
 
       // Save to history
@@ -2608,6 +2384,9 @@
     }
 
     function runInteractiveCommand(cmd) {
+      if (window.innerWidth <= 968) {
+        switchMobileTab('terminal');
+      }
       terminalInput.value = '';
       executeCommand(cmd);
       terminalInput.focus();
